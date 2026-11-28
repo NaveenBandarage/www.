@@ -106,6 +106,7 @@ export const booksData: Book[] = [
     title: "What I Talk About When I Talk About Running",
     author: "Haruki Murakami",
     isbn: "9780307389831",
-    status: "reading",
+    readYear: 2026,
+    status: "read",
   },
 ];
