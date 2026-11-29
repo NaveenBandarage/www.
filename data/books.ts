@@ -114,13 +114,14 @@ export const booksData: Book[] = [
     title: "Novelist as a Vocation",
     author: "Haruki Murakami",
     isbn: "9781101974537",
+    coverSrc: "/books/novelist-as-a-vocation.jpg",
     status: "reading",
   },
   {
-    id: "meditations-for-mortals",
-    title: "Meditations for Mortals",
-    author: "Oliver Burkeman",
-    isbn: "9781250397676",
+    id: "strangers-a-memoir-of-marriage",
+    title: "Strangers: A Memoir of Marriage",
+    author: "Belle Burden",
+    isbn: "9780593733318",
     status: "reading",
   },
 ];
