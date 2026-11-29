@@ -109,4 +109,11 @@ export const booksData: Book[] = [
     readYear: 2026,
     status: "read",
   },
+  {
+    id: "novelist-as-a-vocation",
+    title: "Novelist as a Vocation",
+    author: "Haruki Murakami",
+    isbn: "9781101974537",
+    status: "reading",
+  },
 ];

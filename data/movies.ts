@@ -20,6 +20,12 @@ export type Movie = MovieDetails & {
 
 export const movies: Movie[] = [
   {
+    id: "in-the-grey",
+    title: "In the Grey",
+    releaseYear: 2026,
+    watchedDate: "2026-11-28",
+  },
+  {
     id: "the-only-living-pickpocket-in-new-york",
     title: "The Only Living Pickpocket in New York",
     watchedDate: "2026-11-22",
