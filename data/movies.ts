@@ -177,12 +177,6 @@ export const movies: Movie[] = [
     seenInTheatres: true,
   },
   {
-    id: "oppenheimer",
-    title: "Oppenheimer",
-    watchedDate: "2023-08-04",
-    seenInTheatres: true,
-  },
-  {
     id: "the-flash",
     title: "The Flash",
     watchedDate: "2023-06-14",
@@ -203,7 +197,16 @@ export const movies: Movie[] = [
   {
     id: "everything-everywhere-all-at-once",
     title: "Everything Everywhere All at Once",
-    watchedDate: "2022-05-01",
+    watchedYear: 2022,
+    timing: "opening-week",
+    seenInTheatres: true,
+  },
+  { id: "12-years-a-slave", title: "12 Years a Slave" },
+  { id: "slumdog-millionaire", title: "Slumdog Millionaire" },
+  { id: "million-dollar-baby", title: "Million Dollar Baby" },
+  {
+    id: "oppenheimer",
+    title: "Oppenheimer",
     seenInTheatres: true,
   },
   {

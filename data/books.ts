@@ -116,4 +116,11 @@ export const booksData: Book[] = [
     isbn: "9781101974537",
     status: "reading",
   },
+  {
+    id: "meditations-for-mortals",
+    title: "Meditations for Mortals",
+    author: "Oliver Burkeman",
+    isbn: "9781250397676",
+    status: "reading",
+  },
 ];
