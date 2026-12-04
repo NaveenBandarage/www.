@@ -5,6 +5,7 @@ export interface Book {
   title: string;
   author: string;
   isbn: string;
+  /** Site-hosted cover image, served directly from public/books. */
   coverSrc?: string;
   readYear?: number;
   year?: number;
@@ -91,6 +92,7 @@ export const booksData: Book[] = [
     title: "Crying in H Mart",
     author: "Michelle Zauner",
     isbn: "9780525657743",
+    coverSrc: "/books/crying-in-h-mart.jpg",
     status: "reading",
   },
   {
@@ -98,6 +100,7 @@ export const booksData: Book[] = [
     title: "Kitchen Confidential",
     author: "Anthony Bourdain",
     isbn: "9780060899226",
+    coverSrc: "/books/kitchen-confidential.jpg",
     readYear: 2026,
     status: "read",
   },
@@ -106,6 +109,7 @@ export const booksData: Book[] = [
     title: "What I Talk About When I Talk About Running",
     author: "Haruki Murakami",
     isbn: "9780307389831",
+    coverSrc: "/books/what-i-talk-about-when-i-talk-about-running.jpg",
     readYear: 2026,
     status: "read",
   },
@@ -122,6 +126,7 @@ export const booksData: Book[] = [
     title: "Strangers: A Memoir of Marriage",
     author: "Belle Burden",
     isbn: "9780593733318",
+    coverSrc: "/books/strangers-a-memoir-of-marriage.jpg",
     readYear: 2026,
     status: "read",
   },

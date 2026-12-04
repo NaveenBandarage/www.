@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { m, useAnimationControls } from "framer-motion";
 import useReducedMotion from "../../lib/useReducedMotion";
 import { useState } from "react";
@@ -12,51 +11,42 @@ interface BookshelfProps {
 const READING_YEAR = 2026;
 const READING_GOAL = 26;
 
-function getPrimaryCoverUrl(isbn: string) {
-  return `https://books.google.com/books/content?vid=ISBN${isbn}&printsec=frontcover&img=1&zoom=4&source=gbs_api`;
-}
-
-function getFallbackCoverUrl(isbn: string) {
-  return `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg`;
-}
-
 function formatIndex(value: number) {
   return String(value + 1).padStart(2, "0");
 }
 
 interface BookCoverProps {
   book: Book;
-  sizes: string;
-  priority?: boolean;
+  preview?: boolean;
 }
 
-function BookCover({ book, sizes, priority = false }: BookCoverProps) {
-  const [src, setSrc] = useState(
-    book.coverSrc ?? getPrimaryCoverUrl(book.isbn),
-  );
-
+function BookCover({ book, preview = false }: BookCoverProps) {
   return (
-    <Image
-      src={src}
-      alt={`Cover of ${book.title} by ${book.author}`}
-      fill
-      sizes={sizes}
-      priority={priority}
-      quality={85}
-      className="object-cover"
-      onError={() => {
-        if (book.coverSrc && src === book.coverSrc) {
-          setSrc(getPrimaryCoverUrl(book.isbn));
-          return;
-        }
-
-        const fallbackSrc = getFallbackCoverUrl(book.isbn);
-
-        if (src !== fallbackSrc) {
-          setSrc(fallbackSrc);
-        }
-      }}
-    />
+    <span
+      role="img"
+      aria-label={`Cover of ${book.title} by ${book.author}`}
+      className="absolute inset-0 block"
+    >
+      {preview ? (
+        <span
+          aria-hidden="true"
+          className="flex h-full flex-col justify-center gap-1.5 break-words px-2 text-[11px] leading-tight text-neutral-800 dark:text-silver sm:px-3 sm:text-xs"
+        >
+          <span className="line-clamp-5 font-medium">{book.title}</span>
+          <span className="line-clamp-3 text-neutral-600 dark:text-silver-dark">
+            {book.author}
+          </span>
+        </span>
+      ) : null}
+      {/* A failed background image leaves the fallback visible without a broken-image icon. */}
+      {book.coverSrc ? (
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url("${book.coverSrc}")` }}
+        />
+      ) : null}
+    </span>
   );
 }
 
@@ -116,7 +106,7 @@ function FinishedBookStack({ books, onSelect }: FinishedBookStackProps) {
                 zIndex: index + 1,
               }}
             >
-              <BookCover book={book} sizes="(max-width: 639px) 44px, 64px" />
+              <BookCover book={book} />
             </m.span>
           );
         })}
@@ -198,12 +188,7 @@ export default function Bookshelf({ books }: BookshelfProps) {
                 transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
                 className="relative aspect-[2/3] overflow-hidden rounded-r-sm bg-neutral-100 shadow-[0_2px_4px_#00000012,0_8px_20px_#0000000a] ring-1 ring-inset ring-black/5 dark:bg-neutral-900 dark:shadow-none dark:ring-white/10"
               >
-                <BookCover
-                  key={selectedBook.id}
-                  book={selectedBook}
-                  sizes="(max-width: 639px) 96px, 144px"
-                  priority
-                />
+                <BookCover book={selectedBook} preview />
               </m.div>
               <figcaption
                 className="mt-3 hidden text-xs leading-relaxed text-neutral-500 dark:text-silver-dark sm:block"
