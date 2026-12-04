@@ -122,6 +122,7 @@ export const booksData: Book[] = [
     title: "Strangers: A Memoir of Marriage",
     author: "Belle Burden",
     isbn: "9780593733318",
-    status: "reading",
+    readYear: 2026,
+    status: "read",
   },
 ];
