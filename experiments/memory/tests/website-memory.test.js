@@ -49,18 +49,21 @@ test("blog image descriptions and captions are searchable with their post as evi
   const dir = await mkdtemp(path.join(tmpdir(), "memory-post-images-"));
   try {
     const file = path.join(dir, "photos.mdx");
-    await writeFile(file, post('A day out.\n\n<BlogImage src="/blog/photo.webp" alt="Coffee and a notebook" caption="Taken at the tea room" />'));
+    await writeFile(file, post('A day out.\n\n<BlogImage src="/blog/photo.webp" alt="Coffee and a notebook" caption="Taken at the tea room" />\n\n<figure><img src="/blog/chair.webp" alt="A polished steel chair" /></figure>'));
     const first = validateMemory(await addPublishedPosts(base, dir));
     const record = first.nodes.find((n) => n.id.startsWith("website:post:"));
     const source = first.nodes.find((n) => n.id === record.source_ids[0]);
     assert.match(source.content, /\/blog\/photos\n\nA day out\./);
     assert.match(source.content, /Coffee and a notebook\nTaken at the tea room/);
     assert.ok(retrieve(first, "tea room").some((result) => result.id === record.id));
+    assert.match(source.content, /A polished steel chair/);
+    assert.ok(retrieve(first, "polished steel").some((result) => result.id === record.id));
 
     await writeFile(file, post('A day out.\n\n<BlogImage src="/blog/photo.webp" alt="Coffee and a notebook" />'));
     const next = validateMemory(await addPublishedPosts(base, dir));
     assert.match(next.nodes.find((n) => n.id === record.id).content, /Coffee and a notebook/);
     assert.equal(retrieve(next, "tea room").length, 0);
+    assert.equal(retrieve(next, "polished steel").length, 0);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 

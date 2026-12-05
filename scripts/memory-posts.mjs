@@ -10,7 +10,10 @@ const parser = unified().use(remarkParse).use(remarkMdx);
 const textOf = (node) => {
   if (["text", "inlineCode", "code"].includes(node.type)) return node.value;
   if (node.type === "image") return node.alt || "";
-  if (node.type === "mdxJsxFlowElement" && node.name === "BlogImage") {
+  if (
+    ["mdxJsxFlowElement", "mdxJsxTextElement"].includes(node.type) &&
+    ["BlogImage", "img"].includes(node.name)
+  ) {
     return node.attributes
       .filter((attr) => ["alt", "caption"].includes(attr.name) && typeof attr.value === "string")
       .map((attr) => attr.value)
