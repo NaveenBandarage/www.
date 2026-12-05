@@ -1,9 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import {
+  clearReadAlongHighlight,
+  getReadAlongWords,
+  highlightReadAlongWord,
+  readAlongSupported,
+  type ReadAlongWord,
+} from "./readAlong";
 
 interface ReadingSection {
   title: string;
   start: number;
+}
+
+interface ReadAlongSession {
+  words: ReadAlongWord[];
+  index: number;
+  timer?: number;
 }
 
 interface ReadingBarProps {
@@ -21,15 +34,12 @@ export default function ReadingBar({ title, readingTime }: ReadingBarProps) {
   const [sections, setSections] = useState<ReadingSection[]>([
     { title: "Introduction", start: 0 },
   ]);
-  const ownsSpeech = useRef(false);
-  const generation = useRef(0);
+  const readAlongRef = useRef<ReadAlongSession | null>(null);
+  const barRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const narrationGeneration = generation;
     setMounted(true);
-    setSupported(
-      "speechSynthesis" in window && "SpeechSynthesisUtterance" in window,
-    );
+    setSupported(readAlongSupported());
     const measureSections = () => {
       const content = document.getElementById("blog-reading-content");
       if (!content) return;
@@ -87,55 +97,60 @@ export default function ReadingBar({ title, readingTime }: ReadingBarProps) {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", resize);
       observer.disconnect();
-      narrationGeneration.current++;
-      if (ownsSpeech.current) window.speechSynthesis.cancel();
+      window.clearTimeout(readAlongRef.current?.timer);
+      readAlongRef.current = null;
+      clearReadAlongHighlight();
     };
   }, []);
 
-  const toggleNarration = () => {
-    const speech = window.speechSynthesis;
-    if (playback === "playing") {
-      speech.pause();
+  const resetReadAlong = () => {
+    window.clearTimeout(readAlongRef.current?.timer);
+    readAlongRef.current = null;
+    clearReadAlongHighlight();
+    setPlayback("idle");
+  };
+
+  const toggleReadAlong = () => {
+    const current = readAlongRef.current;
+    if (current?.timer !== undefined) {
+      window.clearTimeout(current.timer);
+      current.timer = undefined;
       setPlayback("paused");
       return;
     }
-    if (playback === "paused") {
-      speech.resume();
-      setPlayback("playing");
-      return;
-    }
+
     const content = document.getElementById("blog-reading-content");
     if (!content) return;
-    const chunks = Array.from(
-      content.querySelectorAll("h1, h2, h3, h4, p, li, blockquote"),
-    )
-      .filter((element) => !element.parentElement?.closest("li, blockquote"))
-      .map((element) => element.textContent?.trim())
-      .filter(Boolean) as string[];
-    if (!chunks.length) return;
-    const currentGeneration = ++generation.current;
-    ownsSpeech.current = true;
-    setPlayback("playing");
-    const speak = (index: number) => {
-      if (generation.current !== currentGeneration) return;
-      if (index >= chunks.length) {
-        ownsSpeech.current = false;
-        setPlayback("idle");
+    const session: ReadAlongSession = current ?? {
+      words: getReadAlongWords(content),
+      index: 0,
+    };
+    if (!session.words.length) return;
+    readAlongRef.current = session;
+
+    function advance() {
+      const word = session.words[session.index];
+      if (!word || !highlightReadAlongWord(word, barRef.current)) {
+        resetReadAlong();
         return;
       }
-      const utterance = new SpeechSynthesisUtterance(chunks[index]);
-      utterance.onend = () => speak(index + 1);
-      utterance.onerror = () => {
-        if (generation.current !== currentGeneration) return;
-        ownsSpeech.current = false;
-        setPlayback("idle");
-      };
-      speech.speak(utterance);
-    };
-    speak(0);
+      session.index++;
+      session.timer = window.setTimeout(advance, word.duration);
+    }
+
+    setPlayback("playing");
+    if (current) {
+      session.timer = window.setTimeout(
+        advance,
+        session.words[session.index - 1].duration,
+      );
+    } else {
+      advance();
+    }
   };
 
   const seek = (value: number, smooth = false) => {
+    if (readAlongRef.current) resetReadAlong();
     const content = document.getElementById("blog-reading-content");
     if (!content) return;
     const start = content.getBoundingClientRect().top + window.scrollY;
@@ -156,23 +171,21 @@ export default function ReadingBar({ title, readingTime }: ReadingBarProps) {
   );
 
   if (!mounted) return null;
+  const playLabel =
+    playback === "playing"
+      ? "Pause read-along"
+      : playback === "paused"
+        ? "Resume read-along"
+        : "Start read-along";
   return createPortal(
-    <aside aria-label="Reading controls" className="reading-bar">
+    <aside ref={barRef} aria-label="Reading controls" className="reading-bar">
       {supported ? (
         <button
           type="button"
           className="reading-bar__play"
-          onClick={toggleNarration}
-          aria-label={
-            playback === "playing"
-              ? "Pause narration"
-              : playback === "paused"
-                ? "Resume narration"
-                : "Read article aloud"
-          }
-          title={
-            playback === "playing" ? "Pause narration" : "Read article aloud"
-          }
+          onClick={toggleReadAlong}
+          aria-label={playLabel}
+          title={playLabel}
         >
           {playback === "playing" ? (
             <span aria-hidden="true">Ⅱ</span>
@@ -221,6 +234,9 @@ export default function ReadingBar({ title, readingTime }: ReadingBarProps) {
             aria-valuetext={`${progress}% through the article, ${sections[currentSection].title}`}
           />
         </div>
+        <p className="reading-bar__note">
+          (going to add a natural voice reader soon)
+        </p>
       </div>
       <div className="reading-bar__actions">
         <button

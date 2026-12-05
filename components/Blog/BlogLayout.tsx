@@ -6,9 +6,10 @@ import { SEO } from "../SEO";
 import { ClockIcon } from "../Icons";
 import ScrollReveal from "../ScrollReveal";
 import BlogImage from "./BlogImage";
+import BlogXPost from "./BlogXPost";
 import ReadingBar from "./ReadingBar";
 
-const mdxComponents = { BlogImage };
+const mdxComponents = { BlogImage, BlogXPost };
 
 const BlogLayout = ({ meta, source, readingTime }) => {
   const router = useRouter();
@@ -65,7 +66,7 @@ const BlogLayout = ({ meta, source, readingTime }) => {
           </dl>
         </ScrollReveal>
       </Main>
-      <div aria-hidden="true" className="h-24" />
+      <div aria-hidden="true" className="h-32" />
       <ReadingBar key={meta.path} title={meta.title} readingTime={readingTime} />
     </>
   );

@@ -332,6 +332,22 @@ a[href^="mailto:"] {
     @apply transition-all;
   }
 
+  .prose-custom .blog-image-row {
+    @apply grid grid-cols-3 gap-2;
+  }
+
+  .prose-custom .blog-image-row img {
+    @apply m-0 aspect-square h-auto w-full object-cover;
+  }
+
+  .prose-custom .blog-image-row .blog-image-align-bottom {
+    @apply object-bottom;
+  }
+
+  .prose-custom .blog-image-row .blog-image-fit-contain {
+    @apply object-contain;
+  }
+
   .prose-custom {
     max-width: 100ch !important;
     @apply prose-a:link;
@@ -572,6 +588,11 @@ a[href^="mailto:"] {
 }
 
 /* The article reader keeps its place in view without covering the text. */
+::highlight(blog-read-along-word) {
+  background-color: #ffac66;
+  color: #22170f;
+}
+
 .reading-bar {
   position: fixed;
   z-index: 50;
@@ -639,6 +660,12 @@ a[href^="mailto:"] {
   margin-top: 0.15rem;
   color: #b3aaa2;
   font-size: 0.75rem;
+}
+.reading-bar__note {
+  margin: 0;
+  color: #b3aaa2;
+  font-size: 0.75rem;
+  line-height: 1.25;
 }
 .reading-bar__track {
   position: relative;
