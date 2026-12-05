@@ -130,4 +130,12 @@ export const booksData: Book[] = [
     readYear: 2026,
     status: "read",
   },
+  {
+    id: "protocols",
+    title: "Protocols: An Operating Manual for the Human Body",
+    author: "Andrew Huberman",
+    isbn: "9781668032145",
+    coverSrc: "/books/protocols.jpg",
+    status: "reading",
+  },
 ];
