@@ -587,40 +587,86 @@ a[href^="mailto:"] {
   }
 }
 
-/* The article reader keeps its place in view without covering the text. */
+.site-bottom-controls {
+  --controls-inset: 1rem;
+  @apply pointer-events-none fixed inset-x-0 z-40 flex flex-col gap-2;
+  bottom: max(var(--controls-inset), env(safe-area-inset-bottom));
+  padding-left: max(var(--controls-inset), env(safe-area-inset-left));
+  padding-right: max(var(--controls-inset), env(safe-area-inset-right));
+}
+@screen sm {
+  .site-bottom-controls {
+    --controls-inset: 1.5rem;
+  }
+}
+
 ::highlight(blog-read-along-word) {
   background-color: #ffac66;
   color: #22170f;
 }
 
-.reading-bar {
-  position: fixed;
-  z-index: 50;
-  left: 50%;
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  width: min(37rem, calc(100% - 2rem));
-  padding: 0.7rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 1.35rem;
-  background: rgba(28, 27, 25, 0.96);
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.22);
-  color: #f4f1ed;
-  backdrop-filter: blur(16px);
-  transform: translateX(-50%);
+.reading-bar-switcher {
+  --reader-duration: 180ms;
+  --reader-transition: var(--reader-duration) cubic-bezier(0.23, 1, 0.32, 1);
+  display: grid;
+  place-items: end center;
   animation: reading-bar-enter 300ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 @keyframes reading-bar-enter {
   from {
     opacity: 0;
-    transform: translate(-50%, 12px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: none;
   }
+}
+.reading-bar,
+.reading-bar__restore {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(28, 27, 25, 0.96);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.22);
+  color: #f4f1ed;
+  backdrop-filter: blur(16px);
+  transform-origin: bottom center;
+  transition:
+    transform var(--reader-transition),
+    opacity var(--reader-transition),
+    visibility 0s;
+}
+.reading-bar {
+  gap: 0.85rem;
+  width: min(37rem, 100%);
+  padding: 0.7rem;
+  border-radius: 1.35rem;
+  pointer-events: auto;
+}
+.reading-bar__restore {
+  min-height: 2.75rem;
+  gap: 0.4rem;
+  padding: 0 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+.reading-bar-switcher[data-minimized="true"] .reading-bar,
+.reading-bar__restore:disabled {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition-delay: 0s, 0s, var(--reader-duration);
+}
+.reading-bar-switcher[data-minimized="true"] .reading-bar {
+  transform: translateY(6px) scale(0.96);
+}
+.reading-bar__restore:disabled {
+  transform: translateY(4px) scale(0.96);
 }
 .reading-bar__play {
   display: grid;
@@ -638,6 +684,7 @@ a[href^="mailto:"] {
 }
 .reading-bar__play:focus-visible,
 .reading-bar__skip:focus-visible,
+.reading-bar__restore:focus-visible,
 .reading-bar__progress:focus-visible {
   outline: 2px solid #f0b495;
   outline-offset: 3px;
@@ -711,6 +758,11 @@ a[href^="mailto:"] {
   align-items: center;
   gap: 0.15rem;
 }
+.reading-bar__status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 .reading-bar__skip {
   display: grid;
   place-items: center;
@@ -732,19 +784,30 @@ a[href^="mailto:"] {
     background: rgba(255, 255, 255, 0.1);
     color: #fff;
   }
+  .reading-bar__restore:hover:not(:disabled) {
+    background: #34322e;
+  }
 }
+.reading-bar__restore:active:not(:disabled),
 .reading-bar__play:active:not(:focus-visible),
 .reading-bar__skip:active:not(:disabled):not(:focus-visible) {
   transform: scale(0.94);
 }
 @media (prefers-reduced-motion: reduce) {
-  .reading-bar {
+  .reading-bar-switcher {
     animation: none;
   }
+  .reading-bar-switcher[data-minimized="true"] .reading-bar,
+  .reading-bar__restore:disabled {
+    transform: none;
+  }
+  .reading-bar,
+  .reading-bar__restore,
   .reading-bar__play,
   .reading-bar__skip {
     transition: none;
   }
+  .reading-bar__restore:active:not(:disabled),
   .reading-bar__play:active,
   .reading-bar__skip:active {
     transform: none;
@@ -754,8 +817,6 @@ a[href^="mailto:"] {
   opacity: 0.3;
 }
 .reading-bar__percent {
-  min-width: 2.5rem;
-  text-align: right;
   color: #b3aaa2;
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
@@ -771,10 +832,8 @@ a[href^="mailto:"] {
   .reading-bar__skip {
     width: 1.8rem;
   }
-  .reading-bar__percent {
-    min-width: 2rem;
-  }
 }
-body:has(.reading-bar) aside[aria-label="Naveen’s Spotify"] {
-  bottom: max(6rem, calc(env(safe-area-inset-bottom) + 5rem));
+.reading-bar__skip.reading-bar__minimize {
+  width: 2.75rem;
+  touch-action: manipulation;
 }

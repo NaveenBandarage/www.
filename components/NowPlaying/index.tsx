@@ -91,7 +91,7 @@ export default function NowPlaying() {
   return (
     <aside
       aria-label="Naveen’s Spotify"
-      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-40 max-w-[calc(100vw-2rem)] text-right text-xs leading-relaxed text-neutral-500 [overflow-wrap:anywhere] dark:text-silver-dark sm:bottom-6 sm:right-6 sm:max-w-lg"
+      className="pointer-events-auto max-w-full self-end text-right text-xs leading-relaxed text-neutral-500 [overflow-wrap:anywhere] dark:text-silver-dark sm:max-w-lg"
     >
       <a
         href={track.url}

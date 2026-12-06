@@ -104,7 +104,12 @@ export default function MyApp({ Component, pageProps }: AppProps) {
                   </PageTransition>
                 </AnimatePresence>
               )}
-              {!isGtaExperiment ? <NowPlaying /> : null}
+              {!isGtaExperiment ? (
+                <div className="site-bottom-controls">
+                  <div id="reading-bar-slot" className="empty:hidden" />
+                  <NowPlaying />
+                </div>
+              ) : null}
             </div>
             {!isGtaExperiment ? <LinkPreview /> : null}
           </LazyMotion>
