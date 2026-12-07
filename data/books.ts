@@ -16,6 +16,14 @@ export interface Book {
 
 export const booksData: Book[] = [
   {
+    id: "straight-shooter",
+    title: "Straight Shooter: A Memoir of Second Chances and First Takes",
+    author: "Stephen A. Smith",
+    isbn: "9781982189501",
+    coverSrc: "/books/straight-shooter.jpg",
+    status: "reading",
+  },
+  {
     id: "notes-on-being-a-man",
     title: "Notes on Being a Man",
     author: "Scott Galloway",
