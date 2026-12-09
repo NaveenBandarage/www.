@@ -16,6 +16,14 @@ export interface Book {
 
 export const booksData: Book[] = [
   {
+    id: "the-artists-way",
+    title: "The Artist's Way: 30th Anniversary Edition",
+    author: "Julia Cameron",
+    isbn: "9780143129257",
+    coverSrc: "/books/the-artists-way.jpg",
+    status: "reading",
+  },
+  {
     id: "straight-shooter",
     title: "Straight Shooter: A Memoir of Second Chances and First Takes",
     author: "Stephen A. Smith",
