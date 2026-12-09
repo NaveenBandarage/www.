@@ -101,7 +101,8 @@ export const booksData: Book[] = [
     author: "Michelle Zauner",
     isbn: "9780525657743",
     coverSrc: "/books/crying-in-h-mart.jpg",
-    status: "reading",
+    readYear: 2026,
+    status: "read",
   },
   {
     id: "kitchen-confidential",
