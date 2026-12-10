@@ -3,7 +3,7 @@ import { DefaultSeo } from "next-seo";
 import React from "react";
 import { useTheme } from "../ThemeProvider";
 
-export const baseUrl = "https://naveenbandarage.com";
+export const baseUrl = "https://www.naveenbandarage.com";
 
 export const defaultSEO = {
   title: "Naveen Bandarage",

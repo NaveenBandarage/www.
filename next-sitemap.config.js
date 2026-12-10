@@ -1,5 +1,5 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: "https://naveenbandarage.com",
+  siteUrl: "https://www.naveenbandarage.com",
   generateRobotsTxt: true,
 };
