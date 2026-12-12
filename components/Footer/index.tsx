@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/router";
 import { getCurrentNewYorkTime } from "../../lib/timeUtils";
 import LastVisitor from "../Home/LastVisitor";
+import FooterSignature from "../FooterSignature";
+import HomeBouquet from "../HomeBouquet";
 import SoundToggle from "../SoundToggle";
 import NavigationLinks from "../NavigationLinks";
+import styles from "./footer.module.css";
 
 const navigationItems = [
   { href: "/", label: "Home" },
@@ -61,6 +65,7 @@ function NewYorkClock({ enabled }: { enabled: boolean }) {
 }
 
 export default function Footer() {
+  const home = useRouter().pathname === "/";
   const [lastVisitorEnabled, setLastVisitorEnabled] = useState(false);
   const lastVisitorRef = useRef<HTMLDivElement | null>(null);
 
@@ -91,12 +96,21 @@ export default function Footer() {
   }, [lastVisitorEnabled]);
 
   return (
-    <footer className="m:px-0 flex justify-center px-6 pb-28 pt-6 sm:pt-32">
+    <footer
+      className={`m:px-0 flex justify-center px-6 pb-28 sm:pt-32 ${home ? "pt-16" : "pt-6"}`}
+    >
       <div className="max-w-main flex-1">
         <div className="flex h-full w-full flex-col items-start justify-between gap-6 border-t border-solid border-neutral-500/10 pt-8 pb-8 dark:border-neutral-900 sm:flex-row">
           <div className="min-w-0">
-            <nav aria-label="Footer navigation">
-              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-3">
+            <nav
+              aria-label="Footer navigation"
+              className="relative isolate"
+              data-link-preview="off"
+            >
+              {home && <HomeBouquet className={styles.flowers} />}
+              <div
+                className={`flex flex-wrap items-baseline gap-x-4 gap-y-3 ${home ? styles.links : ""}`}
+              >
                 <NavigationLinks items={navigationItems} className="gap-y-3" />
                 <details className="footer-more group shrink-0 text-sm leading-5">
                   <summary className="flex min-h-5 cursor-pointer list-none items-center gap-1.5 rounded-full leading-5 text-neutral-500 outline-offset-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-neutral-400 dark:text-silver-dark [&::-webkit-details-marker]:hidden">
@@ -127,8 +141,14 @@ export default function Footer() {
             </div>
             <SoundToggle />
           </div>
-          <div className="flex items-start sm:pt-6" ref={lastVisitorRef}>
-            <LastVisitor variant="footer" enabled={lastVisitorEnabled} />
+          <div
+            className="flex max-w-full flex-col items-end self-end sm:self-start sm:pt-6"
+            ref={lastVisitorRef}
+          >
+            <div className={home ? styles.visitor : undefined}>
+              <LastVisitor variant="footer" enabled={lastVisitorEnabled} />
+            </div>
+            <FooterSignature delay={home ? 0.35 : 0} />
           </div>
         </div>
       </div>

@@ -1,0 +1,28 @@
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .entrance {
+    animation: settle 300ms var(--ease-out) var(--entrance-delay, 0ms) backwards;
+  }
+
+  :global([data-intro-pending]) .entrance {
+    animation-play-state: paused;
+  }
+
+  .intro {
+    --entrance-delay: 50ms;
+  }
+
+  .writing {
+    --entrance-delay: 100ms;
+  }
+
+  .consuming {
+    --entrance-delay: 150ms;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0.65;
+    transform: translateY(8px);
+  }
+}

@@ -4,6 +4,7 @@
 
 :root {
   --sans-font: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Add palette transitions only during an intentional theme change. */
@@ -14,7 +15,7 @@
       color, background-color, border-color, text-decoration-color, fill,
       stroke, opacity, transform;
     transition-duration: 450ms;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-timing-function: var(--ease-out);
   }
 }
 

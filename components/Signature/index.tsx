@@ -7,6 +7,8 @@ interface SignatureProps {
   delay?: number;
 }
 
+export const signatureUnderlineDuration = 0.3;
+
 // Single-line pen strokes, in writing order.
 // Keeping the artwork local avoids a font request and preserves the same hand
 // on every device. Each letter starts where the previous pen stroke finishes.
@@ -128,7 +130,7 @@ export default function Signature({ duration = 2, delay = 0 }: SignatureProps) {
           className={styles.stroke}
           style={
             {
-              "--stroke-duration": "0.3s",
+              "--stroke-duration": `${signatureUnderlineDuration}s`,
               "--stroke-delay": `${delay + duration}s`,
             } as CSSProperties
           }
