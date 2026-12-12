@@ -7,16 +7,17 @@
   justify-content: center;
   background: #000;
   overflow: hidden;
+  padding-inline: 2rem;
   height: 100vh;
   height: 100dvh;
-  /* Release the page even if JavaScript never hydrates. */
-  animation: release 0s 3.6s forwards;
+  /* The artwork and release use the same first-paint clock. */
+  animation: release 500ms ease-in-out var(--intro-fade-delay) forwards;
 }
 
 @keyframes release {
   to {
+    opacity: 0;
     visibility: hidden;
-    pointer-events: none;
   }
 }
 

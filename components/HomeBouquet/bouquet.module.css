@@ -1,0 +1,148 @@
+.ink {
+  --stem-ink: #7c886e;
+  --petal-ink: #8c7595;
+  --pollen-ink: #9a793d;
+  display: block;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  stroke-width: var(--bouquet-stroke-width, 1.8);
+}
+
+:global(.dark) .ink {
+  --stem-ink: #869478;
+  --petal-ink: #a48cae;
+  --pollen-ink: #b89a60;
+}
+
+.stem,
+.leaves {
+  stroke: var(--stem-ink);
+}
+
+.leaves {
+  stroke-opacity: 0.8;
+}
+
+.petals {
+  stroke: var(--petal-ink);
+  fill: color-mix(in srgb, var(--petal-ink) 10%, transparent);
+}
+
+.center {
+  stroke: var(--pollen-ink);
+  fill: color-mix(in srgb, var(--pollen-ink) 28%, transparent);
+}
+
+.pollen {
+  stroke: var(--pollen-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .ink {
+    --stem-duration: 950ms;
+    --bloom-duration: 850ms;
+    --bloom-lead: 20ms;
+  }
+
+  .ink > g {
+    --bloom-delay: calc(
+      var(--stem-delay) + var(--stem-duration) - var(--bloom-lead)
+    );
+    transform-box: view-box;
+    animation: breeze 8s ease-in-out
+      calc(var(--bloom-delay) + var(--bloom-duration)) infinite;
+  }
+
+  .ink > g:nth-child(even) {
+    animation-duration: 8.6s;
+  }
+
+  .ink > g:nth-child(3n) {
+    animation-duration: 7.5s;
+  }
+
+  /* A normalized path length lets differently sized strokes share a timeline. */
+  .ink :is(.stem, .leaves, .petals) {
+    stroke-dasharray: 1;
+  }
+
+  .ink .stem {
+    animation: draw var(--stem-duration) linear var(--stem-delay) backwards;
+  }
+
+  .ink .leaves {
+    animation: draw 500ms ease-out calc(var(--stem-delay) + 390ms) backwards;
+  }
+
+  .ink .bloom {
+    transform-origin: 0 0;
+    animation: open var(--bloom-duration) ease-out var(--bloom-delay) backwards;
+  }
+
+  .ink .petals {
+    animation: tracePetals var(--bloom-duration) linear var(--bloom-delay)
+      backwards;
+  }
+
+  :global([data-intro-pending]) .ink *,
+  .ink[data-waiting] * {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes breeze {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  22% {
+    transform: rotate(2.4deg);
+  }
+
+  46% {
+    transform: rotate(-1.3deg);
+  }
+
+  66% {
+    transform: rotate(1.4deg);
+  }
+
+  86% {
+    transform: rotate(-0.65deg);
+  }
+}
+
+@keyframes draw {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+
+  4% {
+    opacity: 1;
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: rotate(-14deg) scale(0.72);
+  }
+
+  35% {
+    opacity: 1;
+  }
+}
+
+@keyframes tracePetals {
+  from {
+    fill-opacity: 0;
+    stroke-dashoffset: 1;
+  }
+
+  65% {
+    fill-opacity: 0;
+  }
+}

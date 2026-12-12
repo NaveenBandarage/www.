@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: no-preference) {
+  .page {
+    animation: arrive 220ms var(--ease-out);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0.8;
+  }
+}

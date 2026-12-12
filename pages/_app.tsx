@@ -2,13 +2,15 @@ import "../styles/globals.css";
 import "lenis/dist/lenis.css";
 import type { AppProps } from "next/app";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, LazyMotion, MotionConfig } from "framer-motion";
+import { LazyMotion, MotionConfig } from "framer-motion";
 import { useRouter } from "next/router";
 import PageTransition from "../components/PageTransition";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import SmoothScroll from "../components/SmoothScroll";
-import SignatureIntro from "../components/SignatureIntro";
+import SignatureIntro, {
+  IntroPendingContext,
+} from "../components/SignatureIntro";
 import NowPlaying from "../components/NowPlaying";
 import SiteUpdate from "../components/SiteUpdate";
 import InteractionSounds from "../components/InteractionSounds";
@@ -84,33 +86,34 @@ export default function MyApp({ Component, pageProps }: AppProps) {
                 contentRef={contentRef}
               />
             ) : null}
-            <div ref={contentRef}>
-              {!showIntro && router.pathname === "/" ? <SiteUpdate /> : null}
-              {showThemeToggle ? (
-                <div className="fixed right-6 top-6 z-40 sm:right-8 sm:top-8">
-                  <ThemeToggle />
-                </div>
-              ) : null}
-              {isGtaExperiment ||
-              router.pathname === "/memory" ||
-              router.pathname === "/photos" ||
-              router.pathname.startsWith("/photo/") ||
-              router.pathname.startsWith("/photos/") ? (
-                <Component {...pageProps} />
-              ) : (
-                <AnimatePresence mode="wait">
-                  <PageTransition key={router.asPath}>
+            <IntroPendingContext.Provider value={showIntro}>
+              <div ref={contentRef} data-intro-pending={showIntro || undefined}>
+                {!showIntro && router.pathname === "/" ? <SiteUpdate /> : null}
+                {showThemeToggle ? (
+                  <div className="fixed right-6 top-6 z-40 sm:right-8 sm:top-8">
+                    <ThemeToggle />
+                  </div>
+                ) : null}
+                {isGtaExperiment ||
+                router.pathname === "/" ||
+                router.pathname === "/memory" ||
+                router.pathname === "/photos" ||
+                router.pathname.startsWith("/photo/") ||
+                router.pathname.startsWith("/photos/") ? (
+                  <Component {...pageProps} />
+                ) : (
+                  <PageTransition key={router.asPath.split(/[?#]/, 1)[0]}>
                     <Component {...pageProps} />
                   </PageTransition>
-                </AnimatePresence>
-              )}
-              {!isGtaExperiment ? (
-                <div className="site-bottom-controls">
-                  <div id="reading-bar-slot" className="empty:hidden" />
-                  <NowPlaying />
-                </div>
-              ) : null}
-            </div>
+                )}
+                {!isGtaExperiment ? (
+                  <div className="site-bottom-controls">
+                    <div id="reading-bar-slot" className="empty:hidden" />
+                    <NowPlaying />
+                  </div>
+                ) : null}
+              </div>
+            </IntroPendingContext.Provider>
             {!isGtaExperiment ? <LinkPreview /> : null}
           </LazyMotion>
         </MotionConfig>

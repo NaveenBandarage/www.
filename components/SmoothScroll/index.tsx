@@ -1,5 +1,17 @@
 import { useEffect } from "react";
 
+// A mounted footer can use wheel travel beyond the end of the document.
+// Return the unused delta so Lenis keeps its usual inertia everywhere else.
+type EdgeHandler = (delta: number, remaining: number) => number;
+let edgeHandler: EdgeHandler | undefined;
+
+export function registerScrollEdge(handler: EdgeHandler) {
+  edgeHandler = handler;
+  return () => {
+    if (edgeHandler === handler) edgeHandler = undefined;
+  };
+}
+
 export default function SmoothScroll() {
   useEffect(() => {
     let isMounted = true;
@@ -23,11 +35,31 @@ export default function SmoothScroll() {
         const lenis = new Lenis({
           anchors: true,
           autoRaf: true,
-          lerp: 0.09,
+          lerp: 0.12,
           smoothWheel: true,
+          virtualScroll(data) {
+            const { event, deltaX, deltaY } = data;
+            if (
+              !edgeHandler ||
+              event.type !== "wheel" ||
+              event.ctrlKey ||
+              Math.abs(deltaY) <= Math.abs(deltaX) ||
+              (event.target instanceof Element &&
+                event.target.closest(
+                  "dialog, [data-lenis-prevent], [data-lenis-prevent-wheel], [data-lenis-prevent-vertical]",
+                ))
+            )
+              return true;
+            data.deltaY = edgeHandler(
+              deltaY,
+              Math.max(0, lenis.limit - lenis.targetScroll),
+            );
+            if (data.deltaY !== 0) return true;
+            if (event.cancelable) event.preventDefault();
+            return false;
+          },
           stopInertiaOnNavigate: true,
           respectReducedMotion: true,
-          wheelMultiplier: 0.95,
         });
 
         destroy = () => lenis.destroy();

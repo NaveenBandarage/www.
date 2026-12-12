@@ -1,0 +1,109 @@
+.flowers {
+  --bouquet-stroke-width: 1.25;
+  position: absolute;
+  z-index: -1;
+  left: -0.375rem;
+  top: 1.4rem;
+  width: min(100%, 19.5rem);
+  transform: translateY(-100%);
+  /* Let the stems disappear into the first line of navigation. */
+  mask-image: linear-gradient(to bottom, #000 50%, #0003 82%, transparent);
+  opacity: 0.8;
+}
+
+/* The wordmark moves with the page but contributes no scroll height. */
+.stage {
+  --overlap: 0px;
+  overflow: clip;
+  background: #e4e4e7;
+}
+
+:global(.dark) .stage {
+  background: #161616;
+}
+
+.sheet {
+  position: relative;
+  min-height: 100svh;
+}
+
+.sheet,
+.edge {
+  @apply bg-gray-50;
+}
+
+:global(.dark) :is(.sheet, .edge) {
+  @apply bg-black;
+}
+
+.reveal {
+  position: absolute;
+  inset: calc(100% - var(--overlap)) 0 auto;
+  padding-bottom: max(env(safe-area-inset-bottom), var(--controls-space, 0px));
+  pointer-events: none;
+  --letters: 0;
+}
+
+.thanks {
+  @apply grid min-h-16 place-items-center px-16 text-center text-[13px] leading-5 text-neutral-600;
+  text-wrap: balance;
+  opacity: clamp(0, (var(--letters) - 0.8) / 0.2, 1);
+}
+
+:global(.dark) .thanks {
+  @apply text-silver-dark;
+}
+
+.edge {
+  --radius: min(5vw, 4.5rem, 6svh);
+  overflow: clip;
+  border-radius: 0 0 var(--radius) var(--radius);
+  @apply text-neutral-950;
+}
+
+:global(.dark) .edge {
+  @apply text-neutral-100;
+}
+
+.wordmark {
+  display: block;
+  width: min(100%, 105rem, 160svh);
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* Use the existing footer padding, keeping both corners below the fold at rest. */
+  .stage {
+    --overlap: min(6rem, 12vw, 20svh);
+  }
+
+  .links,
+  .visitor {
+    animation: settle 300ms var(--ease-out) 180ms backwards;
+  }
+
+  .visitor {
+    animation-delay: 230ms;
+  }
+
+  :global([data-intro-pending]) :is(.links, .visitor) {
+    animation-play-state: paused;
+  }
+
+  /* Five 14% offsets plus one 30% slide span the full scroll range.
+     Smoothstep eases both ends of each letter's reversible movement. */
+  .wordmark path {
+    --slide: clamp(0, (var(--letters) - var(--index) * 0.14) / 0.3, 1);
+    --eased: calc(var(--slide) * var(--slide) * (3 - 2 * var(--slide)));
+    transform-box: view-box;
+    transform: translateY(calc(100% * (1 - var(--eased))));
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0.65;
+    transform: translateY(4px);
+  }
+}

@@ -1,7 +1,12 @@
-import { m } from "framer-motion";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import {
+  createContext,
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type RefObject,
+} from "react";
 import useReducedMotion from "../../lib/useReducedMotion";
-import Signature from "../Signature";
+import Signature, { signatureUnderlineDuration } from "../Signature";
 import styles from "./intro.module.css";
 
 interface SignatureIntroProps {
@@ -9,16 +14,19 @@ interface SignatureIntroProps {
   contentRef: RefObject<HTMLDivElement>;
 }
 
-const WRITE_DURATION = 2;
-const REVEAL_AT = 2.55;
-const REVEAL_DURATION = 0.75;
+export const IntroPendingContext = createContext(false);
+
+const writeDuration = 2;
+const writeAt = 0.15;
+const introTiming = {
+  "--intro-fade-delay": `${writeAt + writeDuration + signatureUnderlineDuration}s`,
+} as CSSProperties;
 
 export default function SignatureIntro({
   onComplete,
   contentRef,
 }: SignatureIntroProps) {
   const reducedMotion = useReducedMotion();
-  const [revealing, setRevealing] = useState(false);
   const skipRef = useRef<HTMLButtonElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
 
@@ -38,15 +46,6 @@ export default function SignatureIntro({
       return;
     }
 
-    const reveal = window.setTimeout(
-      () => setRevealing(true),
-      REVEAL_AT * 1000,
-    );
-    // A deadline also guarantees dismissal if motion features fail to load.
-    const complete = window.setTimeout(
-      onComplete,
-      (REVEAL_AT + REVEAL_DURATION) * 1000,
-    );
     const content = contentRef.current;
     const previousInert = content?.inert ?? false;
     const previousFocus = document.activeElement as HTMLElement | null;
@@ -64,8 +63,6 @@ export default function SignatureIntro({
     };
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      window.clearTimeout(reveal);
-      window.clearTimeout(complete);
       if (content) content.inert = previousInert;
       document.documentElement.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKeyDown);
@@ -76,34 +73,19 @@ export default function SignatureIntro({
   }, [onComplete, reducedMotion, contentRef]);
 
   return (
-    <m.div
+    <div
       ref={introRef}
       className={styles.intro}
+      style={introTiming}
       role="dialog"
       aria-modal="true"
       aria-label="Welcome to Naveen Bandarage’s website"
-      initial={false}
-      animate={{ opacity: revealing ? 0 : 1 }}
-      transition={{ duration: REVEAL_DURATION, ease: [0.22, 1, 0.36, 1] }}
       onAnimationEnd={(event) => {
-        // Also release React state and locks when the paint-based fallback wins.
-        // Letter stroke animations bubble through this element too.
+        // Individual pen strokes also fire animationend.
         if (event.target === event.currentTarget) onComplete();
       }}
     >
-      <m.div
-        aria-hidden="true"
-        className="relative flex w-full justify-center px-8 text-white sm:px-12"
-        initial={false}
-        animate={{
-          opacity: revealing ? 0 : 1,
-          y: revealing ? -8 : 0,
-          scale: revealing ? 1.025 : 1,
-        }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <Signature duration={WRITE_DURATION} delay={0.15} />
-      </m.div>
+      <Signature duration={writeDuration} delay={writeAt} />
 
       <button
         ref={skipRef}
@@ -113,6 +95,6 @@ export default function SignatureIntro({
       >
         Skip intro
       </button>
-    </m.div>
+    </div>
   );
 }
