@@ -159,8 +159,16 @@ export default function useFooterLift() {
       )
         reset();
     };
+    const controls = document.querySelector<HTMLElement>(
+      ".site-bottom-controls",
+    );
     // Preserve the current letter positions when the viewport changes at the edge.
     const observer = new ResizeObserver(() => {
+      // Keep the note above the reading bar and music status when present.
+      const space = controls?.offsetHeight
+        ? window.innerHeight - controls.getBoundingClientRect().top
+        : 0;
+      panel.style.setProperty("--controls-space", `${space}px`);
       revealHeight.set(panel.offsetHeight);
       const nextDistance = scrollDistance(panel);
       travel = (travel / distance) * nextDistance;
@@ -171,6 +179,7 @@ export default function useFooterLift() {
     observer.observe(document.body);
     observer.observe(root);
     observer.observe(panel);
+    if (controls) observer.observe(controls);
     const controller = new AbortController();
     const { signal } = controller;
     window.addEventListener("scroll", onScroll, { passive: true, signal });

@@ -35,9 +35,8 @@ export default function Wordmark({
       ref={containerRef}
       style={{ "--letters": letterProgress } as MotionStyle}
       className={styles.reveal}
-      aria-hidden="true"
     >
-      <div className={styles.edge}>
+      <div className={styles.edge} aria-hidden="true">
         <svg
           viewBox="0 -28 1220 212"
           className={styles.wordmark}
@@ -51,6 +50,9 @@ export default function Wordmark({
           ))}
         </svg>
       </div>
+      <p className={styles.thanks}>
+        Thanks for scrolling all the way to the end.
+      </p>
     </m.div>
   );
 }

@@ -39,9 +39,19 @@
 .reveal {
   position: absolute;
   inset: calc(100% - var(--overlap)) 0 auto;
-  padding-bottom: max(4rem, env(safe-area-inset-bottom));
+  padding-bottom: max(env(safe-area-inset-bottom), var(--controls-space, 0px));
   pointer-events: none;
   --letters: 0;
+}
+
+.thanks {
+  @apply grid min-h-16 place-items-center px-16 text-center text-[13px] leading-5 text-neutral-600;
+  text-wrap: balance;
+  opacity: clamp(0, (var(--letters) - 0.8) / 0.2, 1);
+}
+
+:global(.dark) .thanks {
+  @apply text-silver-dark;
 }
 
 .edge {
