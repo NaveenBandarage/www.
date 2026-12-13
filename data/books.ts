@@ -163,4 +163,12 @@ export const booksData: Book[] = [
     coverSrc: "/books/a-very-punchable-face.jpg",
     status: "reading",
   },
+  {
+    id: "assholes-a-theory",
+    title: "Assholes: A Theory",
+    author: "Aaron James",
+    isbn: "9780804171359",
+    coverSrc: "/books/assholes-a-theory.jpg",
+    status: "want-to-read",
+  },
 ];
