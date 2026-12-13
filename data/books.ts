@@ -16,22 +16,6 @@ export interface Book {
 
 export const booksData: Book[] = [
   {
-    id: "the-artists-way",
-    title: "The Artist's Way: 30th Anniversary Edition",
-    author: "Julia Cameron",
-    isbn: "9780143129257",
-    coverSrc: "/books/the-artists-way.jpg",
-    status: "reading",
-  },
-  {
-    id: "straight-shooter",
-    title: "Straight Shooter: A Memoir of Second Chances and First Takes",
-    author: "Stephen A. Smith",
-    isbn: "9781982189501",
-    coverSrc: "/books/straight-shooter.jpg",
-    status: "reading",
-  },
-  {
     id: "notes-on-being-a-man",
     title: "Notes on Being a Man",
     author: "Scott Galloway",
@@ -131,14 +115,6 @@ export const booksData: Book[] = [
     status: "read",
   },
   {
-    id: "novelist-as-a-vocation",
-    title: "Novelist as a Vocation",
-    author: "Haruki Murakami",
-    isbn: "9781101974537",
-    coverSrc: "/books/novelist-as-a-vocation.jpg",
-    status: "reading",
-  },
-  {
     id: "strangers-a-memoir-of-marriage",
     title: "Strangers: A Memoir of Marriage",
     author: "Belle Burden",
@@ -148,11 +124,43 @@ export const booksData: Book[] = [
     status: "read",
   },
   {
+    id: "novelist-as-a-vocation",
+    title: "Novelist as a Vocation",
+    author: "Haruki Murakami",
+    isbn: "9781101974537",
+    coverSrc: "/books/novelist-as-a-vocation.jpg",
+    status: "reading",
+  },
+  {
     id: "protocols",
     title: "Protocols: An Operating Manual for the Human Body",
     author: "Andrew Huberman",
     isbn: "9781668032145",
     coverSrc: "/books/protocols.jpg",
+    status: "reading",
+  },
+  {
+    id: "straight-shooter",
+    title: "Straight Shooter: A Memoir of Second Chances and First Takes",
+    author: "Stephen A. Smith",
+    isbn: "9781982189501",
+    coverSrc: "/books/straight-shooter.jpg",
+    status: "reading",
+  },
+  {
+    id: "the-artists-way",
+    title: "The Artist's Way: 30th Anniversary Edition",
+    author: "Julia Cameron",
+    isbn: "9780143129257",
+    coverSrc: "/books/the-artists-way.jpg",
+    status: "reading",
+  },
+  {
+    id: "a-very-punchable-face",
+    title: "A Very Punchable Face: A Memoir",
+    author: "Colin Jost",
+    isbn: "9781101906347",
+    coverSrc: "/books/a-very-punchable-face.jpg",
     status: "reading",
   },
 ];
