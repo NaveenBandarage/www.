@@ -164,6 +164,14 @@ export const booksData: Book[] = [
     status: "reading",
   },
   {
+    id: "never-say-die",
+    title: "Never Say Die: A Memoir",
+    author: "Ke Huy Quan",
+    isbn: "9781538776995",
+    coverSrc: "/books/never-say-die.jpg",
+    status: "reading",
+  },
+  {
     id: "assholes-a-theory",
     title: "Assholes: A Theory",
     author: "Aaron James",
