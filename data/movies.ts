@@ -20,10 +20,17 @@ export type Movie = MovieDetails & {
 
 export const movies: Movie[] = [
   {
+    id: "dune-part-three",
+    title: "Dune: Part Three",
+    watchedDate: "2026-12-18",
+    seenInTheatres: true,
+  },
+  {
     id: "avengers-doomsday",
     title: "Avengers: Doomsday",
     releaseYear: 2026,
     watchedDate: "2026-12-17",
+    seenInTheatres: true,
   },
   {
     id: "prisoners",
