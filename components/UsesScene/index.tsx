@@ -55,6 +55,8 @@ export default function UsesScene() {
               width={580}
               height={700}
               sizes="180px"
+              priority={index === 0}
+              fetchPriority={index === 0 ? "high" : "auto"}
             />
           ))}
         </div>

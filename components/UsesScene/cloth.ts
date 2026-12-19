@@ -33,7 +33,7 @@ const pixels = new WeakMap<object, ImageData>();
 function makeAcceleratedSurface(): Surface | null {
   try {
     const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 512;
+    canvas.width = canvas.height = 128;
     const gl = canvas.getContext("webgl", {
       alpha: true,
       antialias: false,
@@ -76,6 +76,7 @@ function makeAcceleratedSurface(): Surface | null {
       extent = gl.getUniformLocation(program, "extent");
     const buffer = gl.createBuffer(),
       textures = new WeakMap<object, WebGLTexture>();
+    let vertexData = new Float32Array(0);
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.enableVertexAttribArray(position);
     gl.enableVertexAttribArray(uv);
@@ -110,14 +111,40 @@ function makeAcceleratedSurface(): Surface | null {
           textures.set(part.image as object, texture);
         } else gl.bindTexture(gl.TEXTURE_2D, texture);
         gl.viewport(0, 0, canvas.width, canvas.height);
+        let maxX = -Infinity,
+          maxY = -Infinity;
+        for (const point of vertices) {
+          if (point.x > maxX) maxX = point.x;
+          if (point.y > maxY) maxY = point.y;
+        }
+        const clearWidth = Math.min(
+          canvas.width,
+          Math.ceil((maxX - left) * scale) + 3,
+        );
+        const clearHeight = Math.min(
+          canvas.height,
+          Math.ceil((maxY - top) * scale) + 3,
+        );
+        gl.enable(gl.SCISSOR_TEST);
+        gl.scissor(0, canvas.height - clearHeight, clearWidth, clearHeight);
         gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.disable(gl.SCISSOR_TEST);
         gl.uniform2f(origin, left, top);
         gl.uniform2f(extent, canvas.width / scale, canvas.height / scale);
+        const needed = vertices.length * 5;
+        if (vertexData.length < needed) vertexData = new Float32Array(needed);
+        for (let index = 0; index < vertices.length; index++) {
+          const point = vertices[index];
+          const offset = index * 5;
+          vertexData[offset] = point.x;
+          vertexData[offset + 1] = point.y;
+          vertexData[offset + 2] = point.u;
+          vertexData[offset + 3] = point.v;
+          vertexData[offset + 4] = point.alpha ?? 1;
+        }
         gl.bufferData(
           gl.ARRAY_BUFFER,
-          new Float32Array(
-            vertices.flatMap((p) => [p.x, p.y, p.u, p.v, p.alpha ?? 1]),
-          ),
+          vertexData.subarray(0, needed),
           gl.STREAM_DRAW,
         );
         gl.drawArrays(gl.TRIANGLES, 0, vertices.length);

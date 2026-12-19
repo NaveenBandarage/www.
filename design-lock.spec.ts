@@ -3,7 +3,17 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 test.use({ baseURL: process.env.URL || "http://localhost:4173" });
 
 // Representative public routes covered by the design lock and Lighthouse loop.
-const PAGES = ["/", "/blog", "/about", "/books", "/movies", "/gallery", "/photos"];
+const PAGES = [
+  "/",
+  "/blog",
+  "/about",
+  "/books",
+  "/movies",
+  "/gallery",
+  "/photos",
+  "/uses",
+  "/outfits",
+];
 const VIEWPORTS = [
   { width: 390, height: 844 },
   { width: 1440, height: 900 },
@@ -18,7 +28,9 @@ async function walkAndLoad(page: Page) {
     window.scrollTo(0, 0);
     await document.fonts.ready;
     const images = [...document.images].filter(
-      (image) => image.getClientRects().length > 0,
+      (image) =>
+        image.getClientRects().length > 0 &&
+        getComputedStyle(image).visibility !== "hidden",
     );
     await Promise.race([
       Promise.all(

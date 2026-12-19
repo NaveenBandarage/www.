@@ -202,3 +202,29 @@ animated scene fallback) requires one of these decisions from the owner:
    (architecture change; breaks interactivity), or
 3. Accept 99 mobile on image-LCP routes while desktop is 100.
 
+### Fix 6 — Move the walking scene's setup off the critical path (`/uses`)
+
+Baseline `/uses` was 89 mobile with 362 ms TBT, 1.36 s bootup time, and
+2558 ms simulated LCP. Profiling in Chromium/SwiftShader showed one 508 ms
+setup task (24 echo history frames rendered synchronously inside `resize()`)
+followed by 60–100 ms animation-frame tasks.
+
+- The first fallback illustration now has `priority` and `fetchPriority="high"`
+  so the visible image is the LCP hint.
+- Echo history frames are now built one per macrotask instead of all inside
+  `resize()`; the main figures render immediately and echoes fill in on the
+  following tasks. Cancellation handles resize/dispose.
+- The WebGL cloth scratch surface starts at 128 px instead of 512 px, clears
+  only the needed rectangle with a scissor, and reuses its vertex buffer.
+  Rendered pixels match the baseline snapshots.
+- Design lock now also covers `/uses` and `/outfits` (**24/24 passed**);
+  `walkAndLoad` ignores `visibility:hidden` lazy images so hidden fallbacks do
+  not stall the screenshot helper.
+
+Measured long tasks in Playwright on `/uses`: one 99 ms task (down from a
+508 ms task plus 60–100 ms per-frame tasks). `.lh.sh
+http://localhost:4173/uses`: **mobile 89 → 98** (TBT 362 → 1–12 ms; LCP
+2558 → 2337 ms simulated, 49–73 ms observed; TBT audit score 1.0),
+**desktop 100 → 100**. The remaining gap is the image-LCP simulator floor
+described above (the fallback image is the LCP element).
+

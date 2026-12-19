@@ -499,6 +499,7 @@ export function createWalkingScene(
   const echoLayer = document.createElement("canvas");
   const echoFrames: HTMLCanvasElement[] = [];
   let cachedHeight = 0;
+  let echoBuild = 0;
   let paused = initialPaused,
     visible = true,
     frame = 0,
@@ -583,22 +584,35 @@ export function createWalkingScene(
     if (figureHeight !== cachedHeight) {
       cachedHeight = figureHeight;
       echoFrames.length = 0;
-      for (let i = 0; i < 24; i++) {
-        const frame = document.createElement("canvas");
-        frame.width = echoLayer.width;
-        frame.height = echoLayer.height;
-        const context = frame.getContext("2d");
+      render();
+      // Build the history frames one per task so setup never blocks the
+      // main thread in a single long task.
+      const build = ++echoBuild;
+      const buildEchoes = () => {
+        if (disposed || build !== echoBuild) return;
+        const index = echoFrames.length;
+        if (index >= 24) {
+          render();
+          return;
+        }
+        const echoCanvas = document.createElement("canvas");
+        echoCanvas.width = echoLayer.width;
+        echoCanvas.height = echoLayer.height;
+        const context = echoCanvas.getContext("2d");
         if (context)
           drawFigure(
             context,
             art,
-            frame.width / 2,
+            echoCanvas.width / 2,
             figureHeight * 1.04,
             figureHeight,
-            i / 24,
+            index / 24,
           );
-        echoFrames.push(frame);
-      }
+        echoFrames.push(echoCanvas);
+        // Yield to the event loop between frames.
+        window.setTimeout(buildEchoes, 0);
+      };
+      window.setTimeout(buildEchoes, 0);
     }
     render();
   };
