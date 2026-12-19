@@ -38,7 +38,7 @@ export default function Outfits() {
           </div>
           {outfits.length ? (
             <ul className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2">
-              {outfits.map((outfit) => (
+              {outfits.map((outfit, index) => (
                 <li key={outfit.id}>
                   <div className="relative aspect-[3/4] overflow-hidden rounded-sm bg-neutral-100 dark:bg-neutral-900">
                     <Image
@@ -46,6 +46,8 @@ export default function Outfits() {
                       alt={outfit.alt}
                       fill
                       sizes="(min-width: 640px) 320px, 90vw"
+                      priority={index === 0}
+                      fetchPriority={index === 0 ? "high" : "auto"}
                       className="object-cover"
                     />
                   </div>
@@ -79,7 +81,7 @@ export default function Outfits() {
             </Link>
           </div>
           <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3">
-            {wardrobe.map((item) => (
+            {wardrobe.map((item, index) => (
               <li key={item.id}>
                 <a
                   href={item.href}
@@ -93,6 +95,8 @@ export default function Outfits() {
                       alt=""
                       fill
                       sizes="(min-width: 640px) 200px, 45vw"
+                      priority={index < 2}
+                      fetchPriority={index < 2 ? "high" : "auto"}
                       className="object-contain p-4"
                     />
                   </div>
