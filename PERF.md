@@ -125,3 +125,17 @@ now uses `priority={activeIndex === 0}` and
   `sizes="10vw"` (~96w, ~140 KiB total) while the strip displays each at
   ~8–30 px wide, competing for simulated bandwidth.
 
+### Fix 3 — Size gallery thumbnails to the strip
+
+Each thumbnail in the bottom strip is `flex-1`, so with 48 photos it displays
+at roughly 8 px (mobile) to 30 px (desktop), but `sizes="10vw"` asked for 96w
+images. Thumbnails now use `sizes={`${100 / entries.length}vw`}` and
+`fetchPriority="low"`, so the browser picks 16w/32w images. Image transfer
+dropped from ~154 KiB to ~86 KiB on mobile. An `overrideSrc` 750w experiment
+did not improve simulated LCP and was reverted.
+
+- Design lock + interactions: **18/18 passed** (thumbnail pixels match).
+- `.lh.sh http://localhost:4173/gallery`: **mobile median 99**,
+  **desktop median 100** (LCP ~2.25 s simulated, 45–58 ms observed).
+- Image bytes are no longer the limiter; see the image-LCP blocker below.
+

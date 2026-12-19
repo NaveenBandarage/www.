@@ -284,8 +284,10 @@ export default function Gallery({ photos }: GalleryProps) {
                   fill
                   src={photo.src}
                   alt=""
+                  loading="lazy"
+                  fetchPriority="low"
                   className="object-cover"
-                  sizes="10vw"
+                  sizes={`${100 / entries.length}vw`}
                 />
               ) : (
                 <span
