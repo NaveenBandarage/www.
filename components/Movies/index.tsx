@@ -30,12 +30,21 @@ export default function MovieCollection() {
               a.watchedDate ?? a.purchasedDate ?? "",
             ),
           );
+        const priorityMovieId =
+          year === years[0]
+            ? films.find(
+                (movie) =>
+                  movie.poster ||
+                  (posterUrls as Record<string, string>)[movie.id],
+              )?.id
+            : undefined;
         return (
           <MovieRow
             key={year}
             label={String(year)}
             films={films}
             showTrackingNote={year === 2024}
+            priorityMovieId={priorityMovieId}
           />
         );
       })}
@@ -50,10 +59,12 @@ function MovieRow({
   label,
   films,
   showTrackingNote = false,
+  priorityMovieId,
 }: {
   label: string;
   films: Movie[];
   showTrackingNote?: boolean;
+  priorityMovieId?: string;
 }) {
   const row = useRef<HTMLUListElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -191,6 +202,7 @@ function MovieRow({
             key={movie.id}
             movie={movie}
             preloadPoster={nearbyPosters.has(movie.id)}
+            priority={movie.id === priorityMovieId}
           />
         ))}
       </ul>
@@ -241,13 +253,15 @@ function MovieRow({
 function MovieCard({
   movie,
   preloadPoster = false,
+  priority = false,
 }: {
   movie: Movie;
   preloadPoster?: boolean;
+  priority?: boolean;
 }) {
   const content = (
     <>
-      <MoviePoster movie={movie} preload={preloadPoster} />
+      <MoviePoster movie={movie} preload={preloadPoster} priority={priority} />
       <span className={styles.movieTitle}>{movie.title}</span>
       {movie.releaseYear && (
         <span className={styles.watchedDate}>Released {movie.releaseYear}</span>
@@ -326,7 +340,15 @@ function MovieCard({
   );
 }
 
-function MoviePoster({ movie, preload }: { movie: Movie; preload: boolean }) {
+function MoviePoster({
+  movie,
+  preload,
+  priority = false,
+}: {
+  movie: Movie;
+  preload: boolean;
+  priority?: boolean;
+}) {
   const [failed, setFailed] = useState(false);
   const poster =
     movie.poster ?? (posterUrls as Record<string, string>)[movie.id];
@@ -339,8 +361,9 @@ function MoviePoster({ movie, preload }: { movie: Movie; preload: boolean }) {
           width={300}
           height={450}
           sizes="(max-width: 639px) 132px, 180px"
-          loading={preload ? "eager" : "lazy"}
-          fetchPriority={preload ? "low" : "auto"}
+          priority={priority}
+          loading={priority ? undefined : preload ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : preload ? "low" : "auto"}
           onError={() => setFailed(true)}
         />
       ) : (
