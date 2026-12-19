@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import Link from "next/link";
 import { Main } from "../components/Layouts";
-import { SEO, baseUrl } from "../components/SEO";
+import { SEO } from "../components/SEO";
 import GuestBook from "../components/Agents/GuestBook";
 import AgentPreview from "../components/Agents";
 import styles from "../components/Agents/agents.module.css";
@@ -22,7 +22,7 @@ export default function Agents({
       <SEO
         seo={{
           title: "For agents · Naveen Bandarage",
-          canonical: baseUrl + "/agents",
+          path: "/agents",
           description:
             "Read my profile, experiments and writing in Markdown or JSON, and sign the agent guest book.",
         }}
