@@ -254,3 +254,101 @@ in initial DOM) and removing hidden duplicate images from hydration.
   **desktop 100 → 100**. Remaining gap is the image-LCP simulator floor plus
   the preloaded poster set.
 
+## Final summary (December 19, 2026)
+
+Local production build (`next start -p 4173`, Next.js 15.5.29, Lighthouse
+13.6.0). Performance is the median of 3 mobile and 3 desktop runs per route
+(saved in `.lh/final-*/`). Category columns are a final single mobile run
+(`.lh/final-cat-*.json`); baseline values are in the table at the top.
+
+| Route | Mobile perf before → after | Desktop perf before → after | Final a11y / BP / SEO |
+| --- | ---: | ---: | --- |
+| `/` | 100 → **100** | 100 → **100** | 96 / 96 / 92 (unchanged) |
+| `/blog` | 100 → **100** | 100 → **100** | 86 / 96 / 100 (unchanged) |
+| `/blog/everything-is-a-lot` | 96 → **100** | 100 → **100** | 92 / 96 / 100 (unchanged) |
+| `/about` | 96 → **100** | 100 → **100** | 91 / 96 / 100 (unchanged) |
+| `/books` | 100 → **100** | 99 → **100** | 96 / 96 / 100 (unchanged) |
+| `/links` | 100 → **100** | 100 → **100** | 91 / 96 / 100 |
+| `/fun` | 100 → **100** | 100 → **100** | 100 / 96 / 100 |
+| `/agents` | 100 → **100** | 100 → **100** | 97 / 96 / 100 |
+| `/gallery` | 96 → **99** | 100 → **100** | 96 / 96 / 100 (unchanged) |
+| `/photos` | 98 → **98** | 100 → **100** | 96 / 96 / 100 (unchanged) |
+| `/movies` | 97 → **98** | 100 → **100** | 96 / 96 / 100 (unchanged) |
+| `/uses` | 89 → **98** | 100 → **100** | 96 / 96 / 100 (unchanged) |
+| `/outfits` | 93 → **99** | 100 → **100** | 96 / 96 / 100 (unchanged) |
+
+`/links`, `/fun`, `/agents` were checked at 100 after the reveal fix; they
+were not individually baselined before it. All Accessibility, Best Practices,
+and SEO scores are equal to or above baseline. Full final home report:
+mobile and desktop **100 / 96 / 96 / 92** (`.lh/final-full-home-*.report.*`).
+
+### Kept fixes and gains
+
+1. **Reveal content visible in SSR** (`ScrollReveal`): removes `opacity:0`
+   hydration gate; retains slide-up motion. `/about` 96 → 100, blog post
+   96 → 100; also unblocks `/links` and `/fun`.
+2. **Gallery hero high fetch priority**: fixes `lcp-discovery-insight`;
+   mobile 96 → 99.
+3. **Gallery thumbnails sized to strip + low priority**: image transfer
+   154 KiB → 86 KiB; visual lock passes; mobile stays 99.
+4. **Photos LCP image high priority**: discovery hint passes; mobile 98.
+5. **Movies LCP poster priority in SSR**: eager high-priority poster;
+   observed LCP 117 → ~85 ms; discovery hint passes; mobile 97.
+6. **Uses scene setup off critical path**: echo frames built one per task,
+   smaller scissored WebGL scratch surface, reused vertex buffer, high-priority
+   fallback image. TBT 362 → ~2 ms, long tasks 508 ms + 60–100 ms/frame → one
+   99 ms task; mobile 89 → 98.
+7. **Outfits LCP images preloaded**: mobile 93 → 99.
+8. **Movies dialogs rendered only when open**: gzip document ~53 → ~31 KiB,
+   duplicate cards halved; TBT 40 → 15 ms; mobile 97 → 98.
+
+Commits: `perf: record baseline design lock and Lighthouse harness`,
+`perf: keep reveal content visible in SSR`, `perf: give gallery hero high
+fetch priority`, `perf: size gallery thumbnails to strip`,
+`perf: mark photos LCP image high priority`, `perf: server-render movies LCP
+poster priority`, `perf: move uses walking-scene setup off critical path`,
+`perf: preload outfits LCP images`, `perf: render movies dialogs only when
+open`.
+
+### Design lock notes
+
+- 24 tests pass: full-page screenshots of `/`, `/blog`, `/about`, `/books`,
+  `/movies`, `/gallery`, `/photos`, `/uses`, `/outfits` at 390×844 and
+  1440×900 (`maxDiffPixelRatio: 0.001`), plus theme persistence, blog year
+  tabs, footer More menu, movies dialog, gallery arrow keys, and intro Escape
+  skip.
+- Screenshots use `reducedMotion: "reduce"` (intro bypassed, gallery paused,
+  transitions instant); the footer current-time region is masked because it is
+  clock-dependent; hidden lazy images are ignored while waiting for assets.
+  No other masks.
+- Baseline snapshots were committed before app changes; `/photos`, `/uses`,
+  and `/outfits` were added to the lock (with snapshots taken before their
+  fixes) and the full suite stayed green after every kept fix.
+
+### Open blockers / decisions needed
+
+1. **Image-LCP routes cannot reach 100 mobile under Lighthouse 13.6's
+   simulator without a design or architecture decision** (detailed above):
+   `/gallery` 99, `/photos` 98, `/movies` 98, `/uses` 98, `/outfits` 99;
+   all are 100 desktop. Even blocking all site JS leaves the Next.js runtime
+   floor at ~2.03 s (99). Options: change LCP to text (visual change), remove
+   or defer Next runtime hydration on these routes (architecture change), or
+   accept 99 mobile / 100 desktop.
+2. **`/memory` reports NO_FCP** in Lighthouse because it is an iframe-only
+   experiment (`/memory-explorer/index.html` paints inside the iframe; the
+   main frame paints no content). It is excluded from the key-page list but
+   needs a decision if it should be scored (it is generated by
+   `bun run build:memory`).
+3. **Deployed PageSpeed score was not available**: the public PageSpeed
+   Insights API returned `Quota exceeded` for both strategies, and these
+   changes are local (not deployed). Deploying is needed to measure the real
+   deployed score and production Core Web Vitals.
+4. Remaining non-blocking findings on 100-scoring pages are render-blocking
+   CSS (~250 ms simulated), unused CSS, and legacy JS (same baseline); they do
+   not reduce the score but could be addressed separately.
+
+Validation: `bun run typecheck`, `bun run lint`, production build, design lock
+**24/24**, and all final Lighthouse runs pass. `.lh.sh` uses the pinned local
+Lighthouse 13.6.0 (`npx --no-install lighthouse`) rather than `@latest` so
+results are not affected by implicit major upgrades.
+
