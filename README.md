@@ -43,6 +43,32 @@ an image immediately visible at the top of a post, add `priority` to load it
 early. Images should be local, or hosted on a domain allowed in `next.config.js`.
 Regular Markdown images still work but do not receive these optimizations.
 
+## Blog narration
+
+On Naveen’s Mac, the local Git pre-commit hook generates narration and word
+timings for new and edited posts staged under `posts/`. It adds the resulting
+assets to the same commit. It uses the staged version when a post has unstaged
+edits. Vercel serves the resulting files with the website.
+
+The voice uses a private clip from Naveen’s “things I find cool” voiceover and a transcript of
+the same basename. Qwen3-TTS 1.7B and MLX Whisper run locally on Apple Silicon
+with `uv` and FFmpeg. Set `NAVEEN_VOICE_REFERENCE` to use a different local path.
+
+Run this to generate audio before committing or to backfill an existing post.
+
+```sh
+bun run blog:audio ../naveen-model-training/.voice-private/naveen-conversational.wav everything-is-a-lot
+```
+
+Omit the slug to generate missing or outdated recordings across the archive.
+The site build checks the manifest against the current spoken text. The reading
+bar then plays the MP3 and highlights the corresponding words as it plays.
+The private reference and its transcript stay outside `public/`.
+
+In another checkout, install `scripts/blog-pre-commit.sh` as the local
+`pre-commit` hook or call it from an existing hook. `BLOG_NARRATION_SKIP=1`
+skips generation for a particular commit.
+
 ## Spotify now playing
 
 The bottom-right text shows “Naveen is vibing to [song]” during playback, or
