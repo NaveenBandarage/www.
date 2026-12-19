@@ -31,9 +31,12 @@ export default function MyApp({ Component, pageProps }: AppProps) {
   const completeIntro = useCallback(() => setIntroFinished(true), []);
   const showIntro = !introFinished && router.pathname === "/";
   const isGtaExperiment = router.pathname === "/gta-6";
+  // Seen keeps its theme and listening controls inside About.
+  const isSeen = router.pathname === "/movies";
   // Full-screen experiments own their top-right controls.
   const showThemeToggle =
     !isGtaExperiment &&
+    !isSeen &&
     router.pathname !== "/memory" &&
     router.pathname !== "/gallery";
 
@@ -106,7 +109,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
                     <Component {...pageProps} />
                   </PageTransition>
                 )}
-                {!isGtaExperiment ? (
+                {!isGtaExperiment && !isSeen ? (
                   <div className="site-bottom-controls">
                     <div id="reading-bar-slot" className="empty:hidden" />
                     <NowPlaying />
