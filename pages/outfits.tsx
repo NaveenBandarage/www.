@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SiteImage from "../components/SiteImage";
 import Link from "next/link";
 import { Main } from "../components/Layouts";
 import { SEO } from "../components/SEO";
@@ -41,7 +41,7 @@ export default function Outfits() {
               {outfits.map((outfit) => (
                 <li key={outfit.id}>
                   <div className="relative aspect-[3/4] overflow-hidden rounded-sm bg-neutral-100 dark:bg-neutral-900">
-                    <Image
+                    <SiteImage
                       src={outfit.image}
                       alt={outfit.alt}
                       fill
@@ -88,7 +88,7 @@ export default function Outfits() {
                   className="group block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-400"
                 >
                   <div className="relative aspect-square bg-neutral-100/80 dark:bg-neutral-900">
-                    <Image
+                    <SiteImage
                       src={`/uses/things/${item.image}`}
                       alt=""
                       fill

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SiteImage from "../SiteImage";
 import { useEffect, useRef, useState } from "react";
 import useReducedMotion from "../../lib/useReducedMotion";
 import { createWalkingScene, loadWalkingArt } from "./walk";
@@ -48,7 +48,7 @@ export default function UsesScene() {
         <div className={styles.wallLabel}>ALWAYS A WORK IN PROGRESS.</div>
         <div className={styles.fallback} aria-hidden="true">
           {Array.from({ length: 6 }, (_, index) => (
-            <Image
+            <SiteImage
               key={index}
               src="/uses/walking-cartoon.webp"
               alt=""

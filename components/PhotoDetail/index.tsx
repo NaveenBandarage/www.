@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SiteImage from "../SiteImage";
 import type { GalleryPhoto } from "../../data/gallery";
 import { photoSlug, photoTransitionName } from "../../lib/photos";
 import PaperCard from "../PaperCard";
@@ -18,7 +18,7 @@ export default function PhotoDetail({
       className="relative overflow-hidden rounded-sm"
       style={{ viewTransitionName: photoTransitionName(photo) }}
     >
-      <Image
+      <SiteImage
         src={photo.src}
         alt={photo.alt}
         width={photo.width}
