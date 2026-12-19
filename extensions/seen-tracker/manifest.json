@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Seen · Reading tracker",
+  "version": "0.1.0",
+  "description": "Review chapters from MangaDex and MangaFire before sharing them on Seen.",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": [
+    "https://api.mangadex.org/*",
+    "https://naveenbandarage.com/*",
+    "https://www.naveenbandarage.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "review.html",
+    "default_title": "Review reading activity"
+  },
+  "options_page": "review.html",
+  "content_scripts": [
+    {
+      "matches": ["https://mangadex.org/*", "https://mangafire.to/read/*"],
+      "js": ["capture.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

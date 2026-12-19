@@ -136,3 +136,4 @@ logs
 
 # Vercel
 .vercel
+.env*
