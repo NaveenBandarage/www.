@@ -5,7 +5,7 @@ type Theme = "light" | "dark";
 
 interface ThemeContextValue {
   theme: Theme | null;
-  toggleTheme: () => void;
+  toggleTheme: (animate?: boolean) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
@@ -33,7 +33,7 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
       void root.offsetWidth;
       transitionTimer.current = setTimeout(() => {
         delete root.dataset.themeChanging;
-      }, 500);
+      }, 300);
     } else {
       delete root.dataset.themeChanging;
     }
@@ -73,12 +73,12 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  function toggleTheme() {
+  function toggleTheme(animate = true) {
     const next = document.documentElement.classList.contains("dark")
       ? "light"
       : "dark";
     preference.current = next;
-    applyTheme(next, true);
+    applyTheme(next, animate);
     try {
       localStorage.setItem("site-theme", next);
     } catch {

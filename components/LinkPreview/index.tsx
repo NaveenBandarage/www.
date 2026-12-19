@@ -46,7 +46,9 @@ function PreviewMedia({ preview }: { preview: Preview }) {
 /** One delegated preview for every link, including links added by navigation. */
 export default function LinkPreview() {
   const [mounted, setMounted] = useState(false);
-  const [preview, setPreview] = useState<Preview | null>(null);
+  const [preview, setPreview] = useState<
+    (Preview & { keyboard: boolean }) | null
+  >(null);
   const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
   const tooltipId = useId();
   const reducedMotion = useReducedMotion();
@@ -63,7 +65,11 @@ export default function LinkPreview() {
     let active: HTMLAnchorElement | null = null;
     let keyboard = false;
     let overCard = false;
+    let showTimer: ReturnType<typeof setTimeout> | undefined;
     let hideTimer: ReturnType<typeof setTimeout> | undefined;
+    let width = 0;
+    let height = 0;
+    let box: DOMRect;
     let frame = 0;
     let x = 0;
     let y = 0;
@@ -88,9 +94,12 @@ export default function LinkPreview() {
     };
     const position = (snap = false) => {
       if (!active || !container.current) return;
-      const width = container.current.offsetWidth;
-      const height = container.current.offsetHeight || 320;
-      const box = active.getBoundingClientRect();
+      // Measure at entry and resize, never on each pointer sample.
+      if (snap || !box) {
+        width = container.current.offsetWidth;
+        height = container.current.offsetHeight || 320;
+        box = active.getBoundingClientRect();
+      }
       const desiredX = keyboard
         ? box.left
         : box.left > width + 36
@@ -128,7 +137,11 @@ export default function LinkPreview() {
       else active.removeAttribute("aria-describedby");
     };
     const hide = () => {
+      clearTimeout(showTimer);
       clearTimeout(hideTimer);
+      if (!active) return;
+      observer.disconnect();
+      keyboard = false;
       removeDescription();
       active = null;
       overCard = false;
@@ -137,14 +150,23 @@ export default function LinkPreview() {
       frame = 0;
     };
     const show = (link: HTMLAnchorElement, fromKeyboard = false) => {
+      clearTimeout(showTimer);
       clearTimeout(hideTimer);
+      if (!link.isConnected || link.closest("dialog:not([open])")) return;
       if (link === active && keyboard === fromKeyboard) return;
       const next = getLinkPreview(link, location.href);
       if (!next) {
         hide();
         return;
       }
-      const snap = !active;
+      if (!active) {
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["open"],
+        });
+      }
       removeDescription();
       active = link;
       keyboard = fromKeyboard;
@@ -158,8 +180,8 @@ export default function LinkPreview() {
         "aria-describedby",
         [ids, tooltipId].filter(Boolean).join(" "),
       );
-      setPreview(next);
-      position(snap);
+      setPreview({ ...next, keyboard });
+      position(true);
     };
     const linkFor = (target: EventTarget | null) =>
       target instanceof Element
@@ -185,9 +207,22 @@ export default function LinkPreview() {
         return;
       pointerX = event.clientX;
       pointerY = event.clientY;
-      show(link);
+      // Wait for intent once. Moving to a neighboring link reuses the card.
+      clearTimeout(showTimer);
+      if (active) show(link);
+      else showTimer = setTimeout(() => show(link), 180);
     };
     const pointerOut = (event: PointerEvent) => {
+      const link = linkFor(event.target);
+      if (
+        link &&
+        !(
+          event.relatedTarget instanceof Node &&
+          link.contains(event.relatedTarget)
+        )
+      ) {
+        clearTimeout(showTimer);
+      }
       if (keyboard || !active) return;
       if (
         event.relatedTarget instanceof Node &&
@@ -196,7 +231,7 @@ export default function LinkPreview() {
       )
         return;
       if (
-        linkFor(event.target) === active ||
+        link === active ||
         (event.target instanceof Node &&
           container.current?.contains(event.target))
       ) {
@@ -206,10 +241,10 @@ export default function LinkPreview() {
       }
     };
     const pointerMove = (event: PointerEvent) => {
-      if (!active || keyboard || reducedMotion || overCard) return;
+      if (keyboard || overCard) return;
       pointerX = event.clientX;
       pointerY = event.clientY;
-      position();
+      if (active && !reducedMotion) position();
     };
     const focusIn = (event: FocusEvent) => {
       const link = linkFor(event.target);
@@ -232,12 +267,6 @@ export default function LinkPreview() {
       )
         hide();
     });
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["open"],
-    });
 
     document.addEventListener("pointerover", pointerOver);
     document.addEventListener("pointerout", pointerOut);
@@ -252,7 +281,6 @@ export default function LinkPreview() {
     window.addEventListener("resize", hide);
     return () => {
       hide();
-      observer.disconnect();
       reposition.current = () => {};
       document.removeEventListener("pointerover", pointerOver);
       document.removeEventListener("pointerout", pointerOut);
@@ -293,19 +321,27 @@ export default function LinkPreview() {
             id={tooltipId}
             role="tooltip"
             className="site-preview-card"
-            initial={{
-              opacity: 0,
-              y: reducedMotion ? 0 : 7,
-              scale: reducedMotion ? 1 : 0.97,
-            }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            initial={
+              reducedMotion || preview.keyboard
+                ? false
+                : {
+                    opacity: 0,
+                    transform: "translateY(5px) scale(0.97)",
+                  }
+            }
+            animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
             exit={{
               opacity: 0,
-              y: reducedMotion ? 0 : 7,
-              scale: reducedMotion ? 1 : 0.97,
+              transform:
+                reducedMotion || preview.keyboard
+                  ? "none"
+                  : "translateY(3px) scale(0.98)",
+              transition: {
+                duration: reducedMotion || preview.keyboard ? 0 : 0.12,
+              },
             }}
             transition={{
-              duration: reducedMotion ? 0 : 0.18,
+              duration: reducedMotion || preview.keyboard ? 0 : 0.16,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
