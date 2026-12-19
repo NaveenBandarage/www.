@@ -56,6 +56,18 @@ export default function Fun() {
                   Search for a film and explore its Japanese posters.
                 </p>
               </div>
+              <div className="mt-8">
+                <Link
+                  href="/backyard-football"
+                  className="link-fade text-neutral-800 dark:text-white"
+                >
+                  Backyard Football remake on DS ↗
+                </Link>
+                <p className="mt-2 text-neutral-500 dark:text-silver-dark">
+                  Pick a rival in Parkside Football, call your plays in Park
+                  5v5 or Pro 11v11, then review what worked after the game.
+                </p>
+              </div>
             </div>
           </div>
         </ScrollReveal>
