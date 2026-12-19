@@ -6,6 +6,8 @@ import { AnimatedLink } from "../components/Links";
 import { EmailCopy } from "../components/EmailCopy";
 import ScrollReveal from "../components/ScrollReveal";
 
+const contactEmail = "hi@naveenbandarage.com";
+
 const MiniGolfCaptcha = dynamic(
   () =>
     import("../components/MiniGolfCaptcha").then(
@@ -47,14 +49,12 @@ export default function Links() {
                 <div>
                   {emailRevealed ? (
                     <>
-                      <AnimatedLink href="mailto:bandaragenaveen@gmail.com">
+                      <AnimatedLink href={`mailto:${contactEmail}`}>
                         Email
                       </AnimatedLink>
                       <br />
                       <div className="time">
-                        <EmailCopy email="bandaragenaveen@gmail.com">
-                          bandaragenaveen@gmail.com
-                        </EmailCopy>
+                        <EmailCopy email={contactEmail} />
                       </div>
                     </>
                   ) : (

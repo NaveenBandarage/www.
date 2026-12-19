@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import { getCurrentNewYorkTime } from "../../lib/timeUtils";
@@ -139,7 +140,12 @@ export default function Footer() {
             >
               <NewYorkClock enabled={lastVisitorEnabled} />
             </div>
-            <SoundToggle />
+            <div className="flex items-baseline gap-5">
+              <SoundToggle />
+              <Link href="/agents" className="link-fade text-sm">
+                For agents
+              </Link>
+            </div>
           </div>
           <div
             className="flex max-w-full flex-col items-end self-end sm:self-start sm:pt-6"

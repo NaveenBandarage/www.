@@ -45,6 +45,17 @@ const nextConfig = {
       },
     ],
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/llms.txt", destination: "/agent-files/llms.txt" },
+        { source: "/llms-full.txt", destination: "/agent-files/llms-full.txt" },
+        { source: "/profile.json", destination: "/agent-files/profile.json" },
+        { source: "/naveen.md", destination: "/agent-files/llms.txt" },
+        { source: "/blog/:slug.md", destination: "/agent-files/blog/:slug.md" },
+      ],
+    };
+  },
   async redirects() {
     return [{ source: "/posts/rss", destination: "/rss.xml", permanent: true }];
   },
@@ -72,6 +83,17 @@ const nextConfig = {
 
     return [
       { source: "/(.*)", headers },
+      {
+        source: "/",
+        headers: [
+          { key: "Vary", value: "Accept" },
+          { key: "Link", value: '</llms.txt>; rel="describedby"' },
+        ],
+      },
+      ...["/naveen.md", "/blog/:slug.md"].map((source) => ({
+        source,
+        headers: [{ key: "Content-Type", value: "text/markdown; charset=utf-8" }],
+      })),
       {
         source: "/rss.xml",
         headers: [{ key: "Content-Type", value: "application/rss+xml; charset=utf-8" }],

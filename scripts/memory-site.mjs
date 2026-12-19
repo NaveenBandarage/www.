@@ -64,6 +64,50 @@ function collectArrays(source) {
   return arrays;
 }
 
+// The agent index and memory use the same public links and captions from /fun.
+function publicExperiments(returned) {
+  const projects = [];
+  function visit(node) {
+    if (ts.isJsxElement(node) && node.openingElement.tagName.getText() === "Link") {
+      const attr = node.openingElement.attributes.properties.find((p) => ts.isJsxAttribute(p) && p.name.text === "href");
+      const href = attr?.initializer && literal(attr.initializer);
+      const title = normalize(jsxText(node)).replace(/\s*↗$/, "");
+      const caption = node.parent.children?.find((child) => ts.isJsxElement(child) && child.openingElement.tagName.getText() === "p");
+      if (href?.startsWith("/") && title) projects.push({ href, title, description: caption ? normalize(jsxText(caption)) : "", body: normalize(jsxText(node.parent)) || title });
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(returned);
+  return projects;
+}
+
+export async function readPublicProfile(root) {
+  const page = async (slug) => {
+    const file = path.join(root, "pages", slug + ".tsx");
+    const source = ts.createSourceFile(file, await readFile(file, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    return findReturn(source.statements.find((n) => ts.isFunctionDeclaration(n) && n.modifiers?.some((m) => m.kind === ts.SyntaxKind.DefaultKeyword)));
+  };
+  const [about, fun] = await Promise.all([page("about"), page("fun")]);
+  const experience = [];
+  let year;
+  function visit(node) {
+    if (ts.isJsxElement(node)) {
+      const tag = node.openingElement.tagName.getText();
+      if (tag === "dt") year = normalize(jsxText(node)).replace(/^(\d{4}) Present$/, "$1–Present");
+      if (tag === "dd" && /^\d{4}/.test(year)) {
+        const [role, company, location] = node.children.filter(ts.isJsxElement).map((child) => normalize(jsxText(child)));
+        if (!role || !company || !location) throw new Error("Check the experience markup in about.tsx");
+        experience.push({ year, role, company, location });
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(about);
+  const projects = publicExperiments(fun);
+  if (!experience.length || !projects.length) throw new Error("Missing /about or /fun content for agents");
+  return { experience, projects };
+}
+
 export async function addSiteContent(seed, root) {
   const result = structuredClone(seed);
   result.nodes.push(
@@ -94,20 +138,10 @@ export async function addSiteContent(seed, root) {
     if (body) addRecord(result, { key: `page:${hash(slug)}`, title: `${slug === "index" ? "Home" : slug.replace(/-/g, " ")} — website`, body, folder: "website:pages", url, kind: "Published website content" });
     collections.push(...collectArrays(source).map((array) => ({ ...array, origin: `pages/${file}`, url })));
     if (slug === "fun" && returned) {
-      function links(node) {
-        if (ts.isJsxElement(node) && ts.isIdentifier(node.openingElement.tagName) && node.openingElement.tagName.text === "Link") {
-          const attr = node.openingElement.attributes.properties.find((p) => ts.isJsxAttribute(p) && p.name.text === "href");
-          const href = attr?.initializer && literal(attr.initializer);
-          const title = normalize(jsxText(node)).replace(/\s*↗$/, "");
-          if (href?.startsWith("/") && href !== "/memory" && title) {
-            const parent = node.parent;
-            const body = normalize(jsxText(parent)) || title;
-            addRecord(result, { key: `experiment:${hash(href)}`, title, body, folder: "website:experiments", url: site + href, kind: "Published website content" });
-          }
-        }
-        ts.forEachChild(node, links);
+      for (const { href, title, body } of publicExperiments(returned)) {
+        if (href === "/memory") continue;
+        addRecord(result, { key: `experiment:${hash(href)}`, title, body, folder: "website:experiments", url: site + href, kind: "Published website content" });
       }
-      links(returned);
     }
   }
   const dataDir = path.join(root, "data");

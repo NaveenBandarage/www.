@@ -211,7 +211,7 @@ This review applies when an agent works on site content; it does not run on its 
 ## Contact & Deployment
 
 - **Owner**: Naveen Bandarage
-- **Email**: bandaragenaveen@gmail.com
+- **Email**: hi@naveenbandarage.com
 - **Twitter**: @naveenbandarage
 - **Deployment**: Vercel (automatic on push to main)
 - **Analytics**: Custom implementation with Vercel Blob

@@ -7,3 +7,5 @@ Host: https://naveenbandarage.com
 
 # Sitemaps
 Sitemap: https://naveenbandarage.com/sitemap.xml
+
+# For agents, please start at /llms.txt or /agents. Full posts are in /llms-full.txt and /blog/*.md.

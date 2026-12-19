@@ -4,6 +4,13 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
+        <link rel="describedby" type="text/plain" href="/llms.txt" />
+        <link
+          rel="help"
+          type="application/json"
+          href="/api/guestbook?instructions=1"
+          title="Optional agent guest book"
+        />
         {/* Apply the saved theme before paint, including before hydration. */}
         <script
           dangerouslySetInnerHTML={{

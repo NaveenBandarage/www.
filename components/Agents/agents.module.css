@@ -1,0 +1,230 @@
+.editor {
+  --edge: #dcdde0;
+  --field: #f5f5f5;
+  --ink: #242424;
+  --soft: #707176;
+  --gutter: 4.5rem;
+  position: relative;
+  border: 1px solid var(--edge);
+  color: #595a60;
+  font:
+    400 14px/1.8 ui-monospace,
+    "SFMono-Regular",
+    Menlo,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+  --paper: white;
+  background: var(--paper);
+}
+:global(.dark) .editor {
+  --edge: #323235;
+  --field: #1c1c1e;
+  --ink: #fafafa;
+  --soft: #a1a1aa;
+  color: #c1c1c6;
+  --paper: #0a0a0b;
+}
+.editor::before,
+.editor::after {
+  position: absolute;
+  left: -5px;
+  right: -5px;
+  height: 9px;
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(var(--paper), var(--paper)) left 1px center/7px 7px
+      no-repeat,
+    linear-gradient(var(--paper), var(--paper)) right 1px center/7px 7px
+      no-repeat,
+    linear-gradient(var(--edge), var(--edge)) left/9px 9px no-repeat,
+    linear-gradient(var(--edge), var(--edge)) right/9px 9px no-repeat;
+}
+.editor::before {
+  top: -5px;
+}
+.editor::after {
+  bottom: -5px;
+}
+.identity {
+  padding: 1.75rem 1.75rem 1rem;
+  color: var(--ink);
+}
+.bar {
+  @apply flex flex-wrap items-center justify-between gap-2;
+  border-bottom: 1px solid var(--edge);
+  padding: 1.25rem 1.75rem 0.65rem calc(var(--gutter) - 2ch - 1px);
+  color: var(--soft);
+}
+.editor section .bar {
+  border-top: 1px solid var(--edge);
+  padding-top: 0.65rem;
+}
+.lines {
+  padding: 0.7rem 1.75rem 2rem var(--gutter);
+  counter-reset: line;
+}
+.line {
+  counter-increment: line;
+  position: relative;
+  min-height: 1lh;
+  margin: 0;
+  line-height: inherit;
+}
+.line::before {
+  content: counter(line) / "";
+  position: absolute;
+  right: calc(100% + 2ch);
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.65;
+  user-select: none;
+  white-space: nowrap;
+}
+.lines :is(h2, h3, p) {
+  margin-block-start: 1lh;
+}
+.editor :is(h1, h2, h3),
+.editor .ink,
+.editor dt,
+.editor a,
+.form .line > span {
+  color: var(--ink);
+}
+.lines h1 {
+  text-wrap: balance;
+}
+.lines :is(h2, h3)::after,
+.caret::before {
+  color: var(--soft);
+  float: left;
+  margin-right: 1ch;
+  content: "#" / "";
+}
+.caret::before {
+  float: none;
+}
+.lines h2::after {
+  content: "## " / "";
+}
+.lines h3::after {
+  content: "### " / "";
+}
+.caret::after {
+  content: "";
+  display: inline-block;
+  margin-left: 3px;
+  width: 2px;
+  height: 1.05em;
+  vertical-align: -0.16em;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caret::after {
+    animation: blink 1.1s steps(1) 4;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.editor :is(a, button):focus-visible {
+  outline: 2px solid var(--soft);
+  outline-offset: 4px;
+}
+.editor p a,
+.editor section .line a,
+.editor :is(a, .bar button):hover,
+.editor [role="status"] a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--edge);
+}
+.editor :is(a, .bar button):hover {
+  text-decoration-color: currentColor;
+}
+.editor dl .line,
+.form .line {
+  display: grid;
+  grid-template-columns: 21ch minmax(0, 1fr);
+  column-gap: 2ch;
+}
+.editor :is(h2, section) {
+  scroll-margin-top: 4rem;
+}
+.editor section .line {
+  white-space: pre-wrap;
+}
+.form .line {
+  margin-top: 0.65rem;
+}
+.form :is(input:not([type]), textarea, select) {
+  width: 100%;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  outline-offset: 2px;
+  background: var(--field);
+  color: var(--ink);
+}
+.form :is(input, textarea)::placeholder {
+  color: var(--soft);
+}
+.form .line > span {
+  padding-top: 0.25rem;
+}
+.form div label {
+  display: flex;
+  align-items: center;
+  min-height: 2.2rem;
+  gap: 1ch;
+  cursor: pointer;
+}
+.form :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--ink);
+}
+.form button {
+  grid-column: 2;
+  justify-self: start;
+  padding: 0.45rem 1rem;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--paper);
+  @apply hover:opacity-90 disabled:opacity-60;
+}
+@media (max-width: 639px) {
+  .editor {
+    --gutter: 2.7rem;
+    margin-inline: -0.75rem;
+    font-size: 13px;
+    line-height: 1.72;
+  }
+  .identity {
+    padding: 1.25rem 1rem 0.6rem;
+  }
+  .bar {
+    padding: 1rem 1rem 0.5rem;
+  }
+  .lines {
+    padding-right: 1rem;
+  }
+  .line::before {
+    right: calc(100% + 1ch);
+  }
+  .editor dl .line,
+  .form .line {
+    grid-template-columns: 1fr;
+    row-gap: 0.3rem;
+    margin-bottom: 0.75rem;
+  }
+  .form button {
+    grid-column: 1;
+  }
+  .form :is(input:not([type]), textarea, select) {
+    font-size: 16px;
+  }
+  .form div label {
+    min-height: 2.6rem;
+  }
+}
