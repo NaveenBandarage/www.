@@ -23,6 +23,38 @@ scores against `lighthouserc.js`. CI uploads these reports as workflow artifacts
 Use `LIGHTHOUSE_BASE_URL` to audit an already-running server or
 `LIGHTHOUSE_RUNS=1` for a quick local check.
 
+## Photo gallery
+
+`data/gallery-photos.json` is the shared source for `/photos`, individual photo
+pages, and the memory explorer. The gallery shows thumbnails without visible
+titles; each photo opens its own detail page with only the supplied metadata.
+Image descriptions identify photos for screen readers. Camera filenames are
+kept in stable image paths and URLs, rather than used as titles or captions.
+
+Add a photo and its optional camera details with:
+
+```sh
+bun run photos:add -- /path/to/photo.jpg \
+  --title "Photo title" --alt "Describe the photograph" \
+  --location "New York" --coordinates "40.7128, -74.0060" \
+  --camera "FUJIFILM X100VI" --exposure "f/2 1/250s 0 EV" --iso "400" \
+  --date "2026-11-30"
+```
+
+For existing photos, add `location`, `coordinates`, `camera`, `focalLength`,
+`exposure`, `iso`, or `date` to their record in the JSON file. Only supplied
+details appear. The add-photo command also accepts `--focal-length "23 mm"`.
+The add-photo command does not extract EXIF or GPS automatically. Metadata
+recovered from originals must be matched to the actual image before importing;
+camera filenames can repeat. Preserve the camera's recorded date without
+assuming a time zone. Estimates requested by the photographer are stored with
+`settingsEstimated: true` or `locationApproximate: true`, plus a `settingsNote`
+or `locationNote` explaining their basis. Exposure and ISO estimates are
+illustrative settings, not recovered EXIF. Approximate coordinates identify an
+inferred area, not an exact shooting position. Keep unknown dates absent.
+These qualifications appear on the detail page and stay in the memory source.
+Rebuild memory with `bun run build:memory` after editing the collection.
+
 ## Images in blog posts
 
 Put images in `public/blog/` (a folder per post keeps them organized), then use

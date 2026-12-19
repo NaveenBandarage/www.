@@ -2,39 +2,56 @@ import type { GalleryPhoto } from "../../data/gallery";
 
 interface PaperCardProps {
   photo: GalleryPhoto;
-  index: number;
 }
 
-export default function PaperCard({ photo, index }: PaperCardProps) {
+export default function PaperCard({ photo }: PaperCardProps) {
+  const details = [
+    ["Location", photo.location],
+    ["Camera", photo.camera],
+    ["Focal length", photo.focalLength],
+    ["Exposure", photo.exposure],
+    ["ISO", photo.iso],
+    [
+      "Coordinates",
+      photo.coordinates
+        ? `${photo.locationApproximate ? "≈ " : ""}${photo.coordinates}`
+        : undefined,
+    ],
+  ].filter(([, value]) => value);
+  const palette = (photo.palette || []).filter((color) =>
+    /^#[\da-f]{6}$/i.test(color),
+  );
+
+  if (!details.length && !photo.date && !palette.length) return null;
+
   return (
     <aside
       className="w-full text-sm text-neutral-800 dark:text-silver"
-      aria-label={`Photo details: ${photo.title || photo.alt}`}
+      aria-label="Photo details"
     >
-      <h2 className="mb-5 text-base [font-variation-settings:'wght'_500] dark:text-white">
-        {photo.title || photo.alt}
-      </h2>
       <dl className="space-y-3">
-        {[
-          ["Location", photo.location],
-          ["Camera", photo.camera],
-          ["Exposure", photo.exposure],
-          ["ISO", photo.iso],
-          ["Coordinates", photo.coordinates],
-        ].map(([label, value]) =>
-          value ? (
-            <div
-              key={label}
-              className="grid grid-cols-[6rem_minmax(0,1fr)] gap-3"
-            >
-              <dt className="text-neutral-500 dark:text-silver-dark">
-                {label}
-              </dt>
-              <dd className="break-words">{value}</dd>
-            </div>
-          ) : null,
-        )}
+        {details.map(([label, value]) => (
+          <div
+            key={label}
+            className="grid grid-cols-[6rem_minmax(0,1fr)] gap-3"
+          >
+            <dt className="text-neutral-500 dark:text-silver-dark">{label}</dt>
+            <dd className="break-words">{value}</dd>
+          </div>
+        ))}
       </dl>
+      {photo.settingsEstimated || photo.locationApproximate ? (
+        <p className="mt-4 text-xs leading-relaxed text-neutral-500 dark:text-silver-dark">
+          {[
+            photo.settingsEstimated ? "Exposure and ISO estimated." : null,
+            photo.locationApproximate
+              ? "Location approximate, inferred from the photograph."
+              : null,
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        </p>
+      ) : null}
       {photo.date ? (
         <p className="mt-6 text-neutral-500 dark:text-silver-dark">
           <time dateTime={photo.date}>
@@ -51,24 +68,19 @@ export default function PaperCard({ photo, index }: PaperCardProps) {
           </time>
         </p>
       ) : null}
-      {photo.palette?.length ? (
+      {palette.length ? (
         <div className="mt-6 flex gap-1.5" aria-label="Photo color palette">
-          {photo.palette
-            .filter((color) => /^#[\da-f]{6}$/i.test(color))
-            .map((color, i) => (
-              <span
-                key={`${color}-${i}`}
-                role="img"
-                aria-label={color}
-                className="h-5 w-5 rounded-sm ring-1 ring-inset ring-black/10 dark:ring-white/10"
-                style={{ backgroundColor: color }}
-              />
-            ))}
+          {palette.map((color, i) => (
+            <span
+              key={`${color}-${i}`}
+              role="img"
+              aria-label={color}
+              className="h-5 w-5 rounded-sm ring-1 ring-inset ring-black/10 dark:ring-white/10"
+              style={{ backgroundColor: color }}
+            />
+          ))}
         </div>
       ) : null}
-      <p className="mt-6 border-t border-neutral-500/10 pt-4 text-xs tabular-nums text-neutral-500 dark:border-neutral-900 dark:text-silver-dark">
-        Naveen Bandarage · {String(index + 1).padStart(2, "0")}
-      </p>
     </aside>
   );
 }

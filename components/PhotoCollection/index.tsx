@@ -20,7 +20,7 @@ export default function PhotoCollection({ photos }: PhotoCollectionProps) {
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-16">
+      <ul className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-12">
         {groups.map((group, index) => {
           const photo = group.photos[0];
           const isStack = group.photos.length > 1;
@@ -60,9 +60,6 @@ export default function PhotoCollection({ photos }: PhotoCollectionProps) {
                       />
                     </span>
                   </span>
-                </span>
-                <span className="mt-4 block break-words text-sm text-neutral-800 decoration-neutral-300 underline-offset-2 group-hover:underline group-focus-visible:underline dark:text-silver dark:decoration-neutral-700">
-                  {group.title}
                 </span>
                 {isStack && (
                   <span className="mt-1 block text-xs text-neutral-500 dark:text-silver-dark">

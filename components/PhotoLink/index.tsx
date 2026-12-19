@@ -30,5 +30,5 @@ export default function PhotoLink({ onClick, ...props }: PhotoLinkProps) {
       await router.push(props.href, props.as, { scroll: props.scroll });
     });
   };
-  return <Link {...props} onClick={navigate} />;
+  return <Link data-link-preview="off" {...props} onClick={navigate} />;
 }
