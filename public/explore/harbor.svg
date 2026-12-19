@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4096" height="48" viewBox="0 0 4096 48">
+  <defs>
+    <g id="ferry">
+      <path fill="#f8fcfa" opacity=".78" d="M-59 35l69-2 55 1 6 2-86 1 17-1z"/>
+      <path fill="#424d68" d="M0 27h68l-5 7H6zm27-12h6v6h-6zm11 0h6v6h-6z"/>
+      <path fill="#e47739" d="M1 26h65v4H1zm5-7h54v8H6zm3-3h9v4H9zm39-1h10v6H48z"/>
+      <path fill="#faaf50" d="M8 19h49v3H8zm-2 5h55v2H6zm28-11h1v7h-1z"/>
+      <path fill="#344666" d="M10 17h7v2h-7zm39-1h8v2h-8z"/>
+      <path stroke="#50516a" stroke-width="2" stroke-dasharray="2.5 1.7" d="M8 21h51M7 25h52"/>
+      <path stroke="#fff5ce" d="M6 19h53M3 23h59M1 27h65M48 15h10"/>
+    </g>
+    <g id="sloop">
+      <path fill="#fff9eb" opacity=".7" d="M-13 35l40-2 7 1-21 2z"/>
+      <path fill="#444e6b" d="M0 30l28-1-4 5H4z"/>
+      <path stroke="#667796" d="M16 31V0"/>
+      <path fill="#fff8d9" d="M14 2v26H1Q10 18 14 2zm4 4v22h8z"/>
+      <path fill="#e48261" d="M5 22l10-4v2L3 25z"/>
+    </g>
+    <g id="tug">
+      <path fill="#faf5d6" opacity=".7" d="M-25 36l37-4 30 1-14 3z"/>
+      <path fill="#3c5063" d="M0 28h39l-6 6H4zm8-9h5v11H8z"/>
+      <path fill="#d95531" d="M2 30h34l-2 2H3zm15-6h12v4H17z"/>
+      <path fill="#fff0d7" d="M16 21h13v3H16zm1-2h10v1H17z"/>
+    </g>
+  </defs>
+  <use href="#sloop" x="92"/>
+  <use href="#tug" x="461"/>
+  <use href="#ferry" x="816"/>
+  <use href="#sloop" x="1212"/>
+  <use href="#sloop" transform="translate(1292 12) scale(.62)"/>
+  <use href="#tug" transform="translate(1601 6) scale(.78)"/>
+  <use href="#ferry" x="1927"/>
+  <use href="#sloop" transform="translate(2191 8) scale(.74)"/>
+  <use href="#sloop" x="2637"/>
+  <use href="#tug" transform="translate(2793 8) scale(.8)"/>
+  <use href="#ferry" x="3189"/>
+  <use href="#sloop" x="3651"/>
+  <use href="#sloop" transform="translate(3733 11) scale(.65)"/>
+</svg>

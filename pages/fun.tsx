@@ -36,6 +36,18 @@ export default function Fun() {
               </p>
               <div className="mt-8">
                 <Link
+                  href="/explore"
+                  className="link-fade text-neutral-800 dark:text-white"
+                >
+                  Explore ↗
+                </Link>
+                <p className="mt-2 text-neutral-500 dark:text-silver-dark">
+                  Walk all the way around a tiny New York City. Meet six locals
+                  and find a subway token in each neighborhood.
+                </p>
+              </div>
+              <div className="mt-8">
+                <Link
                   href="/gta-6"
                   className="link-fade text-neutral-800 dark:text-white"
                 >

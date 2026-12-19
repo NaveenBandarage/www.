@@ -30,10 +30,11 @@ export default function MyApp({ Component, pageProps }: AppProps) {
   const contentRef = useRef<HTMLDivElement>(null);
   const completeIntro = useCallback(() => setIntroFinished(true), []);
   const showIntro = !introFinished && router.pathname === "/";
-  const isGtaExperiment = router.pathname === "/gta-6";
+  const isStandalone =
+    router.pathname === "/explore" || router.pathname === "/gta-6";
   // Full-screen experiments own their top-right controls.
   const showThemeToggle =
-    !isGtaExperiment &&
+    !isStandalone &&
     router.pathname !== "/memory" &&
     router.pathname !== "/gallery";
 
@@ -94,7 +95,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
                     <ThemeToggle />
                   </div>
                 ) : null}
-                {isGtaExperiment ||
+                {isStandalone ||
                 router.pathname === "/" ||
                 router.pathname === "/memory" ||
                 router.pathname === "/photos" ||
@@ -106,7 +107,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
                     <Component {...pageProps} />
                   </PageTransition>
                 )}
-                {!isGtaExperiment ? (
+                {!isStandalone ? (
                   <div className="site-bottom-controls">
                     <div id="reading-bar-slot" className="empty:hidden" />
                     <NowPlaying />
@@ -114,11 +115,11 @@ export default function MyApp({ Component, pageProps }: AppProps) {
                 ) : null}
               </div>
             </IntroPendingContext.Provider>
-            {!isGtaExperiment ? <LinkPreview /> : null}
+            {!isStandalone ? <LinkPreview /> : null}
           </LazyMotion>
         </MotionConfig>
 
-        {!isGtaExperiment ? <SmoothScroll /> : null}
+        {!isStandalone ? <SmoothScroll /> : null}
         <Analytics />
         <SpeedInsights />
       </InteractionSounds>
