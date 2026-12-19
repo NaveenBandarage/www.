@@ -21,7 +21,6 @@ type LastVisitor = {
 };
 
 declare global {
-  // eslint-disable-next-line no-var
   var __LAST_VISITOR__: LastVisitor | undefined;
 }
 
