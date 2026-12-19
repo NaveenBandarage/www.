@@ -94,4 +94,18 @@ Remaining mobile findings on pages below 100 (simulated mobile metrics):
 
 ## Fix log
 
-_(fixes appended below as they are applied and verified)_
+### Fix 1 — Keep reveal content visible in SSR (`ScrollReveal`)
+
+`ScrollReveal` previously rendered `opacity:0; translateY(18px)` in server
+HTML, so above-the-fold copy on `/about`, blog posts, `/links`, and `/fun`
+could not paint until hydration plus the reveal animation. It now keeps
+opacity at 1 and animates only the brief upward slide, matching the site's
+"content visible while it moves" animation guidance. Final layout and motion
+direction are unchanged.
+
+- Design lock + interactions: **18/18 passed** (`design-lock.spec.ts`).
+- `.lh.sh http://localhost:4173/about`: **mobile median 96 → 100**,
+  **desktop median 100 → 100**.
+- Remaining mobile findings on `/about`: render-blocking CSS/JS, unused CSS,
+  legacy JavaScript (same as the already-100 homepage).
+

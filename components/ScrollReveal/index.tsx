@@ -23,7 +23,6 @@ export default function ScrollReveal({
   blur = 0,
   once = true,
   amount = 0.2,
-  initiallyVisible = false,
 }: ScrollRevealProps) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -34,13 +33,13 @@ export default function ScrollReveal({
   return (
     <m.div
       className={className}
+      // Keep content painted in server HTML so it is the LCP immediately;
+      // the slide-up motion remains, without gating visibility on hydration.
       initial={{
-        opacity: initiallyVisible ? 1 : 0,
         y: distance,
         ...(blur > 0 ? { filter: `blur(${blur}px)` } : {}),
       }}
       whileInView={{
-        opacity: 1,
         y: 0,
         ...(blur > 0 ? { filter: "blur(0px)" } : {}),
       }}
