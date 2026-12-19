@@ -134,3 +134,10 @@ logs
 
 # Vercel
 .vercel
+
+# Lighthouse performance harness output
+.lh/
+
+# Playwright artifacts
+playwright-report/
+test-results/
