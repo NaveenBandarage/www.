@@ -1,0 +1,136 @@
+.row {
+  @apply flex flex-wrap gap-y-1 text-sm;
+}
+
+.item {
+  @apply relative block cursor-pointer list-none rounded-full px-2 py-1 outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-neutral-400;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.item::-webkit-details-marker {
+  display: none;
+}
+
+/* Keep the text compact with a larger target for touch. */
+.item::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem 0;
+}
+
+.highlight {
+  @apply pointer-events-none absolute inset-0 select-none;
+  opacity: 0;
+}
+
+.highlight > span {
+  @apply px-2 py-1;
+}
+
+.highlight[data-visible][style] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .highlight[data-animate] {
+    transition:
+      clip-path 180ms var(--ease-out),
+      opacity 120ms ease;
+  }
+}
+
+.more {
+  --highlight: rgb(0 0 0 / 5%);
+  --active: #262626;
+  --label: #525252;
+}
+
+:global(.dark) .more {
+  --highlight: rgb(255 255 255 / 9%);
+  --active: white;
+  --label: #d4d4d4;
+}
+
+.panel {
+  @apply absolute grid grid-cols-3 gap-1 rounded-[1.25rem] border p-1.5;
+  --offset: calc(100% + 0.5rem);
+  bottom: var(--offset);
+  inset-inline: 0;
+  box-shadow:
+    0 2px 5px rgb(0 0 0 / 5%),
+    0 10px 32px -8px rgb(0 0 0 / 18%);
+  --origin: calc(100% - 1.75rem);
+  transform-origin: var(--origin) bottom;
+}
+
+.more[data-below] .panel {
+  top: var(--offset);
+  bottom: auto;
+  transform-origin: var(--origin) top;
+}
+
+/* Leave the flowers visible when there's space beside them. */
+@media (min-width: 640px) {
+  .panel {
+    right: auto;
+    left: calc(100% + 0.5rem);
+    width: 15.5rem;
+    --origin: left;
+    --offset: 0;
+  }
+}
+
+.more .panel .link {
+  color: var(--label);
+  @apply flex h-[3.625rem] flex-col items-center justify-center gap-1 rounded-[0.875rem] text-[13px] outline-neutral-400 sm:h-16;
+}
+
+.more .panel .link:is(:focus-visible, [aria-current]) {
+  background: var(--highlight);
+  color: var(--active);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .more .panel .link:hover {
+    background: var(--highlight);
+    color: var(--active);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .more:not([data-keyboard]) .link {
+    transition:
+      transform 160ms var(--ease-out),
+      opacity 120ms ease,
+      color 120ms ease,
+      background-color 120ms ease;
+  }
+
+  .link:active:not(:focus-visible) {
+    transform: scale(0.96);
+  }
+
+  .more:not([data-keyboard])::details-content {
+    transition: content-visibility 120ms allow-discrete;
+  }
+
+  .more:not([data-keyboard]) .panel {
+    transition:
+      transform 180ms var(--ease-out),
+      opacity 140ms ease;
+  }
+
+  .more:not([open]) .panel {
+    opacity: 0;
+    transform: scale(0.94);
+    pointer-events: none;
+    transition-duration: 120ms;
+  }
+
+  @starting-style {
+    .more[open] .panel {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+}

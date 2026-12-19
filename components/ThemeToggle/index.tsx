@@ -1,24 +1,18 @@
-import { m } from "framer-motion";
-import useReducedMotion from "../../lib/useReducedMotion";
 import { useTheme } from "../ThemeProvider";
 import styles from "./theme-toggle.module.css";
 
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
-  const reducedMotion = useReducedMotion();
   const label =
     theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
   return (
-    <m.button
+    <button
       type="button"
       className={styles.toggle}
       aria-label={theme ? label : "Toggle color theme"}
       title={theme ? label : "Toggle color theme"}
-      onClick={toggleTheme}
-      whileHover={reducedMotion ? undefined : { scale: 1.04 }}
-      whileTap={reducedMotion ? undefined : { scale: 0.94 }}
-      transition={{ duration: reducedMotion ? 0 : 0.18 }}
+      onClick={(event) => toggleTheme(event.detail !== 0)}
     >
       <span className={styles.sky} aria-hidden="true">
         <span className={styles.stars}>
@@ -46,6 +40,6 @@ export default function ThemeToggle() {
           </svg>
         </span>
       </span>
-    </m.button>
+    </button>
   );
 }

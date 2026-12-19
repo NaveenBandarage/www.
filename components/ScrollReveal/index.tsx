@@ -18,36 +18,38 @@ export default function ScrollReveal({
   children,
   className = "",
   delay = 0,
-  duration = 0.55,
-  distance = 18,
+  duration = 0.24,
+  distance = 6,
   blur = 0,
   once = true,
-  amount = 0.2,
-  initiallyVisible = false,
+  amount = 0,
+  initiallyVisible = true,
 }: ScrollRevealProps) {
   const shouldReduceMotion = useReducedMotion();
 
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
+  // Long articles may never reach a percentage threshold on small screens.
+  // Keep the server-rendered text visible and settle it on first intersection.
   return (
     <m.div
       className={className}
-      initial={{
-        opacity: initiallyVisible ? 1 : 0,
-        y: distance,
-        ...(blur > 0 ? { filter: `blur(${blur}px)` } : {}),
-      }}
+      initial={
+        shouldReduceMotion
+          ? false
+          : {
+              opacity: initiallyVisible ? 1 : 0,
+              transform: `translateY(${distance}px)`,
+              ...(blur > 0 ? { filter: `blur(${blur}px)` } : {}),
+            }
+      }
       whileInView={{
         opacity: 1,
-        y: 0,
+        transform: "none",
         ...(blur > 0 ? { filter: "blur(0px)" } : {}),
       }}
       viewport={{ once, amount }}
       transition={{
-        delay,
-        duration,
+        delay: shouldReduceMotion ? 0 : delay,
+        duration: shouldReduceMotion ? 0 : duration,
         ease: [0.22, 1, 0.36, 1],
       }}
     >

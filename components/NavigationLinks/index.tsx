@@ -1,99 +1,110 @@
-import { AnimatePresence, m } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { useId, useState } from "react";
-import useReducedMotion from "../../lib/useReducedMotion";
+import { useEffect, useRef, useState } from "react";
 import { playNavigationHoverSound } from "../../lib/navigationSound";
-
-interface NavigationItem {
-  href: string;
-  label: string;
-}
+import MoreLinks, { moreLinks } from "./MoreLinks";
+import styles from "./navigation.module.css";
 
 interface NavigationLinksProps {
-  items: NavigationItem[];
+  items: { href: string; label: string }[];
   className?: string;
-  linkClassName?: string;
+}
+
+// Clip one non-interactive copy of the row so text and background move together.
+// Measure only when the selection or label sizes change, never during the slide.
+function positionHighlight(layer: HTMLDivElement) {
+  const target = layer.children[Number(layer.dataset.selected)];
+  if (!target) return;
+  const row = layer.getBoundingClientRect();
+  const box = target.getBoundingClientRect();
+  layer.style.clipPath = `inset(${box.top - row.top}px ${row.right - box.right}px ${row.bottom - box.bottom}px ${box.left - row.left}px round 999px)`;
 }
 
 export default function NavigationLinks({
   items,
   className = "",
-  linkClassName = "text-sm",
 }: NavigationLinksProps) {
   const { pathname } = useRouter();
-  const reducedMotion = useReducedMotion();
-  const id = useId();
-  const [hovered, setHovered] = useState<string | null>(null);
-  const [focused, setFocused] = useState<string | null>(null);
-  const current = items.find(({ href }) =>
-    href === "/"
-      ? pathname === "/"
-      : pathname === href || pathname.startsWith(`${href}/`),
-  )?.href;
-  const highlighted = hovered ?? focused ?? current;
+  const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [focused, setFocused] = useState<number | null>(null);
+  const overlay = useRef<HTMLDivElement>(null);
+  const more = items.length;
+  const matches = ({ href }: { href: string }) =>
+    pathname === href || pathname.startsWith(`${href}/`);
+  const current = moreLinks.some(matches)
+    ? more
+    : items.findIndex(
+        (item) =>
+          matches(item) ||
+          (item.href === "/photos" && pathname.startsWith("/photo/")),
+      );
+  const selected = hovered ?? focused ?? (open ? more : current);
+  const labels = [...items.map(({ label }) => label), "More"];
+
+  useEffect(() => {
+    const layer = overlay.current!;
+    const observer = new ResizeObserver(() => positionHighlight(layer));
+    observer.observe(layer);
+    for (const label of layer.children) observer.observe(label);
+    return () => observer.disconnect();
+  }, [items]);
+
+  useEffect(() => {
+    positionHighlight(overlay.current!);
+  }, [selected]);
+
+  const itemProps = (index: number) => ({
+    onPointerEnter(event: React.PointerEvent) {
+      if (event.pointerType === "touch") return;
+      overlay.current?.setAttribute("data-animate", "");
+      if (selected !== index) playNavigationHoverSound();
+      setHovered(index);
+    },
+    onFocus(event: React.FocusEvent) {
+      if (!event.target.matches(":focus-visible")) return;
+      overlay.current?.removeAttribute("data-animate");
+      setHovered(null);
+      setFocused(index);
+    },
+  });
 
   return (
-    <ul
-      className={`flex flex-wrap gap-4 ${className}`}
-      onPointerLeave={() => setHovered(null)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setFocused(null);
-        }
-      }}
+    <div
+      className={`relative -mx-2 -my-1 w-fit max-w-[calc(100%+1rem)] ${className}`}
     >
-      {items.map(({ href, label }) => (
-        <li key={href}>
-          <Link
-            href={href}
-            aria-current={current === href ? "page" : undefined}
-            className={`relative isolate inline-block rounded-full outline-offset-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-neutral-400 motion-safe:transition-colors motion-safe:duration-150 before:absolute before:-inset-x-2 before:-inset-y-2 ${
-              highlighted === href
-                ? "text-neutral-800 dark:text-white"
-                : "text-neutral-500 dark:text-silver-dark"
-            } ${linkClassName}`}
-            onPointerEnter={(event) => {
-              if (event.pointerType === "touch") return;
-              if (highlighted !== href) playNavigationHoverSound();
-              setHovered(href);
-            }}
-            onPointerCancel={() => setHovered(null)}
-            onFocus={() => {
-              if (!hovered && highlighted !== href) playNavigationHoverSound();
-              setFocused(href);
-            }}
-          >
-            <AnimatePresence initial={false}>
-              {highlighted === href ? (
-                <m.span
-                  key="bubble"
-                  aria-hidden="true"
-                  layoutId={`navigation-bubble-${id}`}
-                  className="pointer-events-none absolute -inset-x-2 -inset-y-1 -z-10 rounded-full bg-neutral-200/70 dark:bg-white/[0.09]"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={
-                    reducedMotion
-                      ? { duration: 0 }
-                      : {
-                          layout: {
-                            type: "spring",
-                            stiffness: 450,
-                            damping: 38,
-                            mass: 0.65,
-                          },
-                          opacity: { duration: 0.12 },
-                        }
-                  }
-                />
-              ) : null}
-            </AnimatePresence>
-            {label}
-          </Link>
+      <ul
+        className={`${styles.row} text-neutral-500 dark:text-silver-dark`}
+        onPointerLeave={() => setHovered(null)}
+        onPointerCancel={() => setHovered(null)}
+        onBlur={() => setFocused(null)}
+      >
+        {items.map(({ href, label }, index) => (
+          <li key={href} {...itemProps(index)}>
+            <Link
+              href={href}
+              aria-current={current === index ? "page" : undefined}
+              className={styles.item}
+            >
+              {label}
+            </Link>
+          </li>
+        ))}
+        <li {...itemProps(more)}>
+          <MoreLinks open={open} onOpenChange={setOpen} />
         </li>
-      ))}
-    </ul>
+      </ul>
+      <div
+        ref={overlay}
+        data-selected={selected}
+        data-visible={selected >= 0 || undefined}
+        aria-hidden="true"
+        className={`${styles.row} ${styles.highlight} bg-neutral-200 text-neutral-800 dark:bg-[#171717] dark:text-white`}
+      >
+        {labels.map((label) => (
+          <span key={label}>{label}</span>
+        ))}
+      </div>
+    </div>
   );
 }

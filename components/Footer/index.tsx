@@ -16,15 +16,6 @@ const navigationItems = [
   { href: "/photos", label: "Photos" },
 ];
 
-const moreNavigationItems = [
-  { href: "/books", label: "Books" },
-  { href: "/movies", label: "Seen" },
-  { href: "/outfits", label: "Outfits" },
-  { href: "/uses", label: "Uses" },
-  { href: "/fun", label: "Fun" },
-  { href: "/links", label: "Links" },
-];
-
 function NewYorkClock({ enabled }: { enabled: boolean }) {
   const [currentTime, setCurrentTime] = useState({ label: "", iso: "" });
 
@@ -109,29 +100,10 @@ export default function Footer() {
               data-link-preview="off"
             >
               {home && <HomeBouquet className={styles.flowers} />}
-              <div
-                className={`flex flex-wrap items-baseline gap-x-4 gap-y-3 ${home ? styles.links : ""}`}
-              >
-                <NavigationLinks items={navigationItems} className="gap-y-3" />
-                <details className="footer-more group shrink-0 text-sm leading-5">
-                  <summary className="flex min-h-5 cursor-pointer list-none items-center gap-1.5 rounded-full leading-5 text-neutral-500 outline-offset-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-neutral-400 dark:text-silver-dark [&::-webkit-details-marker]:hidden">
-                    More{" "}
-                    <span aria-hidden="true" className="text-xs">
-                      +{moreNavigationItems.length}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="inline-block transition-transform group-open:rotate-180 motion-reduce:transition-none"
-                    >
-                      ⌄
-                    </span>
-                  </summary>
-                  <NavigationLinks
-                    items={moreNavigationItems}
-                    className="mt-4 gap-y-3"
-                  />
-                </details>
-              </div>
+              <NavigationLinks
+                items={navigationItems}
+                className={home ? styles.links : undefined}
+              />
             </nav>
             <div
               className="flex flex-col pt-6"

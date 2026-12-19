@@ -9,12 +9,10 @@
 
 /* Add palette transitions only during an intentional theme change. */
 @media (prefers-reduced-motion: no-preference) {
-  html[data-theme-changing],
-  html[data-theme-changing] :where(*) {
+  :where(html[data-theme-changing], html[data-theme-changing] *) {
     transition-property:
-      color, background-color, border-color, text-decoration-color, fill,
-      stroke, opacity, transform;
-    transition-duration: 450ms;
+      color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-duration: 240ms;
     transition-timing-function: var(--ease-out);
   }
 }
