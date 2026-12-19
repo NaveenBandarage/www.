@@ -228,3 +228,29 @@ http://localhost:4173/uses`: **mobile 89 → 98** (TBT 362 → 1–12 ms; LCP
 **desktop 100 → 100**. The remaining gap is the image-LCP simulator floor
 described above (the fallback image is the LCP element).
 
+### Fix 7 — Preload the outfits LCP images
+
+`/outfits` lazy-loaded the first wardrobe-piece images (the LCP candidates).
+The first two wardrobe thumbnails (the mobile first row) now use `priority`
+and `fetchPriority="high"`; the first outfit image is prepared the same way
+for when outfit photos are added.
+
+- Design lock: `/outfits` @ 390 and 1440 **passed**.
+- `.lh.sh http://localhost:4173/outfits`: **mobile 93 → 99**,
+  **desktop 100 → 100**. Remaining gap is the image-LCP simulator floor.
+
+### Fix 8 — Render movies "View all" dialogs only when open
+
+`/movies` server-rendered every film card twice: once in its year row and
+again inside a closed `<dialog>`. The dialog contents now mount only while
+the dialog is open (opened/closed via an effect), cutting server HTML by
+about half (gzip document ~53 KiB → ~31 KiB, 154 instead of 308 movie cards
+in initial DOM) and removing hidden duplicate images from hydration.
+
+- Design lock: `/movies` @ 390 and 1440 **passed**; dialog open/close
+  interaction passes.
+- `.lh.sh http://localhost:4173/movies`: **mobile 97 → 98**
+  (FCP 994 → ~850 ms, TBT 40 → 15 ms, LCP 2566 → ~2430 ms simulated),
+  **desktop 100 → 100**. Remaining gap is the image-LCP simulator floor plus
+  the preloaded poster set.
+

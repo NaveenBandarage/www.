@@ -69,6 +69,7 @@ function MovieRow({
   const row = useRef<HTMLUListElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const [dialogOpen, setDialogOpen] = useState(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
   const [nearbyPosters, setNearbyPosters] = useState<Set<string>>(
@@ -83,6 +84,13 @@ function MovieRow({
       element.scrollLeft + element.clientWidth < element.scrollWidth - 1,
     );
   }
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element) return;
+    if (dialogOpen && !element.open) element.showModal();
+    else if (!dialogOpen && element.open) element.close();
+  }, [dialogOpen]);
 
   useEffect(() => {
     const element = row.current;
@@ -164,7 +172,7 @@ function MovieRow({
           <button
             type="button"
             className={styles.viewAll}
-            onClick={() => dialog.current?.showModal()}
+            onClick={() => setDialogOpen(true)}
             aria-haspopup="dialog"
           >
             View all <span aria-hidden="true">↗</span>
@@ -211,6 +219,7 @@ function MovieRow({
         className={styles.dialog}
         aria-labelledby={titleId}
         data-lenis-prevent
+        onClose={() => setDialogOpen(false)}
         onClick={(event) => {
           if (event.target === event.currentTarget) {
             const bounds = event.currentTarget.getBoundingClientRect();
@@ -224,27 +233,31 @@ function MovieRow({
           }
         }}
       >
-        <div className={styles.dialogHeader}>
-          <div>
-            <h2 id={titleId}>{label}</h2>
-            <p>
-              {films.length} {films.length === 1 ? "film" : "films"}
-            </p>
-          </div>
-          <button
-            type="button"
-            className={styles.close}
-            onClick={() => dialog.current?.close()}
-            aria-label="Close films"
-          >
-            ×
-          </button>
-        </div>
-        <ul className={styles.dialogGrid}>
-          {films.map((movie) => (
-            <MovieCard key={movie.id} movie={movie} />
-          ))}
-        </ul>
+        {dialogOpen ? (
+          <>
+            <div className={styles.dialogHeader}>
+              <div>
+                <h2 id={titleId}>{label}</h2>
+                <p>
+                  {films.length} {films.length === 1 ? "film" : "films"}
+                </p>
+              </div>
+              <button
+                type="button"
+                className={styles.close}
+                onClick={() => dialog.current?.close()}
+                aria-label="Close films"
+              >
+                ×
+              </button>
+            </div>
+            <ul className={styles.dialogGrid}>
+              {films.map((movie) => (
+                <MovieCard key={movie.id} movie={movie} />
+              ))}
+            </ul>
+          </>
+        ) : null}
       </dialog>
     </section>
   );
