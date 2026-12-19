@@ -241,7 +241,8 @@ export default function Gallery({ photos }: GalleryProps) {
           >
             {activePhoto.src ? (
               <Image
-                priority
+                priority={activeIndex === 0}
+                fetchPriority={activeIndex === 0 ? "high" : "auto"}
                 fill
                 src={activePhoto.src}
                 alt={activePhoto.alt}

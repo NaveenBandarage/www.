@@ -109,3 +109,19 @@ direction are unchanged.
 - Remaining mobile findings on `/about`: render-blocking CSS/JS, unused CSS,
   legacy JavaScript (same as the already-100 homepage).
 
+### Fix 2 — Give the gallery hero image high fetch priority
+
+`/gallery` preloaded its active photo with `next/image` `priority` but without
+`fetchPriority="high"`, so Lighthouse's `lcp-discovery-insight` failed and
+Lantern simulated the image behind other requests. The initial active photo
+now uses `priority={activeIndex === 0}` and
+`fetchPriority={activeIndex === 0 ? "high" : "auto"}`. No visual change.
+
+- Design lock + interactions: **18/18 passed**.
+- `.lh.sh http://localhost:4173/gallery`: **mobile median 96 → 99**,
+  **desktop median 100 → 100**. LCP 2718 ms → ~2256 ms simulated
+  (observed LCP 41–70 ms); `lcp-discovery-insight` now passes.
+- Still short of 100 on mobile: 48 gallery thumbnails are requested at
+  `sizes="10vw"` (~96w, ~140 KiB total) while the strip displays each at
+  ~8–30 px wide, competing for simulated bandwidth.
+
