@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="#000" role="img" aria-labelledby="title">
+  <title id="title">Closed — seated figure</title>
+  <g transform="translate(0 2)">
+    <circle cx="64" cy="22" r="15"/>
+    <path d="M8 80Q19 76 28 59Q37 42 55 42H73Q91 42 100 59Q109 76 120 80H106Q90 80 82 62V82L64 91L46 82V62Q38 80 22 80Z"/>
+    <path d="M8 85H40L104 117H40A32 32 0 0 1 8 85M120 85H88L70 94L105.5 111.75A32 32 0 0 0 120 85Z"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="#000" role="img" aria-labelledby="title">
+  <title id="title">Closed — seated figure in a tilted cap</title>
+  <g transform="translate(0 2)">
+    <path transform="rotate(-30 62 22)" d="M32 22 48.144 14A16 16 0 0 1 78 22ZM47 26H77A15.53 15.53 0 0 1 47 26Z"/>
+    <path d="M8 80 38 50Q46 42 57 42H71Q82 42 90 50L120 80H96L82 66V82L64 91L46 82V66L32 80Z"/>
+    <path d="M8 85H40L58 94L22.5 111.75A32 32 0 0 1 8 85ZM120 85A32 32 0 0 1 88 117H24L88 85Z"/>
+  </g>
+</svg>

@@ -36,6 +36,18 @@ export default function Fun() {
               </p>
               <div className="mt-8">
                 <Link
+                  href="/closed"
+                  className="link-fade text-neutral-800 dark:text-white"
+                >
+                  Closed ↗
+                </Link>
+                <p className="mt-2 text-neutral-500 dark:text-silver-dark">
+                  A meditation room. Place sounds around you, save a mix, or
+                  follow a guided practice from Open.
+                </p>
+              </div>
+              <div className="mt-8">
+                <Link
                   href="/gta-6"
                   className="link-fade text-neutral-800 dark:text-white"
                 >

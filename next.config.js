@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Let local previews/build checks use an isolated output directory.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
+  // The dev tools badge covers the Room button on phone-sized previews.
+  ...(process.env.NEXT_DIST_DIR?.startsWith(".next/closed-") && {
+    devIndicators: false,
+  }),
   reactStrictMode: true,
   poweredByHeader: false,
   // Only production deployments from main should announce an update.
@@ -53,6 +59,11 @@ const nextConfig = {
         { source: "/profile.json", destination: "/agent-files/profile.json" },
         { source: "/naveen.md", destination: "/agent-files/llms.txt" },
         { source: "/blog/:slug.md", destination: "/agent-files/blog/:slug.md" },
+        {
+          source: "/",
+          has: [{ type: "host", value: "closed\\.naveenbandarage\\.com" }],
+          destination: "/closed",
+        },
       ],
     };
   },

@@ -33,36 +33,50 @@ export interface SEOProps {
   description?: string;
   image?: string;
   path?: string;
+  canonical?: string;
 }
 
-export function SEO({ seo }: { seo?: SEOProps }) {
+interface SEOComponentProps {
+  seo?: SEOProps;
+  icons?: { favicon: string; appleTouch: string };
+}
+
+export function SEO({ seo, icons }: SEOComponentProps) {
   const { theme } = useTheme();
   return (
     <>
-      <DefaultSeo {...{ ...defaultSEO, ...seo }} />
+      <DefaultSeo
+        {...{ ...defaultSEO, ...seo }}
+        openGraph={
+          seo?.canonical
+            ? { ...defaultSEO.openGraph, url: seo.canonical }
+            : defaultSEO.openGraph
+        }
+      />
       <Head>
         <meta name="googlebot" content="index,follow" />
         <link
           rel="apple-touch-icon"
           sizes="180x180"
-          href="/apple-touch-icon.png"
+          href={icons?.appleTouch ?? "/apple-touch-icon.png"}
         />
         <link
           rel="icon"
           type="image/png"
           sizes="32x32"
-          href="/favicon-32x32.png"
+          href={icons?.favicon ?? "/favicon-32x32.png"}
         />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="16x16"
-          href="/favicon-16x16.png"
-        />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-
-        {/* Need to see if its worth having an svg version */}
-        {/* <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" /> */}
+        {!icons && (
+          <>
+            <link
+              rel="icon"
+              type="image/png"
+              sizes="16x16"
+              href="/favicon-16x16.png"
+            />
+            <link rel="icon" href="/favicon.ico" sizes="any" />
+          </>
+        )}
         {seo.path ? (
           <link
             rel="canonical"

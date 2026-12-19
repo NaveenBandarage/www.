@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="#000" role="img" aria-labelledby="title">
+  <title id="title">Closed — breath</title>
+  <g transform="translate(0 2)">
+    <circle cx="64" cy="24" r="15"/>
+    <path fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" d="M14 72C39 72 30 51 64 51C98 51 89 72 114 72M46 91C28 86 14 89 14 99C14 105 21 111 33 111C60 111 67 89 94 89C106 89 114 94 114 100C114 109 100 114 81 110"/>
+  </g>
+</svg>
