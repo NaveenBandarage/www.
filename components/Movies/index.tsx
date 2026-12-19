@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SiteImage from "../SiteImage";
 import { useEffect, useId, useRef, useState } from "react";
 import { movies } from "../../data/movies";
 import posterUrls from "../../data/moviePosters.json";
@@ -333,7 +333,7 @@ function MoviePoster({ movie, preload }: { movie: Movie; preload: boolean }) {
   return (
     <span className={styles.poster}>
       {poster && !failed ? (
-        <Image
+        <SiteImage
           src={poster}
           alt=""
           width={300}

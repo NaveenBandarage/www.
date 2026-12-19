@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SiteImage from "../SiteImage";
 
 interface BlogImageProps {
   src: string;
@@ -18,7 +18,7 @@ export default function BlogImage({
   caption,
 }: BlogImageProps) {
   const image = (
-    <Image
+    <SiteImage
       src={src}
       alt={alt}
       width={width}

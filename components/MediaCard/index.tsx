@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SiteImage from "../SiteImage";
 
 export enum MediaCardImageRadius {
   Default = "default",
@@ -66,7 +66,7 @@ export default function MediaCard({
     >
       <div className="relative">
         <div className="relative z-10 origin-center drop-shadow-md transition-transform group-hover:scale-110">
-          <Image
+          <SiteImage
             alt={image?.alt || ""}
             title={title}
             className={`truncate ${
