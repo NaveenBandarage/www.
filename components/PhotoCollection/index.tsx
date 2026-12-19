@@ -55,6 +55,7 @@ export default function PhotoCollection({ photos }: PhotoCollectionProps) {
                         width={photo.width}
                         height={photo.height}
                         priority={index < 3}
+                        fetchPriority={index === 0 ? "high" : "auto"}
                         sizes="(min-width: 640px) 160px, 120px"
                         className="block h-auto max-h-[152px] w-auto max-w-[120px] object-contain sm:max-h-[184px] sm:max-w-[160px]"
                       />

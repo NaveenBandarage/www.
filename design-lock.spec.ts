@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 test.use({ baseURL: process.env.URL || "http://localhost:4173" });
 
 // Representative public routes covered by the design lock and Lighthouse loop.
-const PAGES = ["/", "/blog", "/about", "/books", "/movies", "/gallery"];
+const PAGES = ["/", "/blog", "/about", "/books", "/movies", "/gallery", "/photos"];
 const VIEWPORTS = [
   { width: 390, height: 844 },
   { width: 1440, height: 900 },

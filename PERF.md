@@ -139,3 +139,66 @@ did not improve simulated LCP and was reverted.
   **desktop median 100** (LCP ~2.25 s simulated, 45–58 ms observed).
 - Image bytes are no longer the limiter; see the image-LCP blocker below.
 
+### Fix 4 — Mark the photos LCP image high priority
+
+`/photos` already used `priority` for its first three thumbnails, which
+preloads them, but Next.js 15.5 only forwards `fetchPriority` to the `<img>`
+and preload link when passed explicitly. The first photo now also has
+`fetchPriority="high"`.
+
+- Design lock: `/photos` added to the locked pages; **20/20 passed**.
+- `.lh.sh http://localhost:4173/photos`: mobile median 98 → 98
+  (LCP 2342 → ~2335 ms simulated; observed LCP 59–67 ms),
+  desktop median 100 → 100. `lcp-discovery-insight` now passes
+  (`priorityHinted=true`).
+- The page still fetches 32 thumbnail images (~304 KiB) during load; even
+  blocking all of the site's own JS leaves it at 99 (see below).
+
+### Fix 5 — Server-render the first movies poster as the LCP image
+
+`/movies` switched the first visible poster from lazy to eager only after
+hydration via `IntersectionObserver`, and then gave it `fetchPriority="low"`.
+The first poster-bearing film in the newest year now gets `priority` and
+`fetchPriority="high"` in server HTML; nearby preloaded posters keep
+`loading="eager"` with low priority.
+
+- Design lock + interactions: **20/20 passed**.
+- `.lh.sh http://localhost:4173/movies`: mobile median 97 → 97
+  (observed LCP 117 → 75–93 ms; simulated LCP ~2.56 s),
+  desktop median 100 → 100. `lcp-discovery-insight` now passes all checks.
+- Still capped by the image-LCP simulator floor plus 53 KiB of server HTML
+  (all 150+ film cards are duplicated inside closed `<dialog>` elements) and
+  ~298 KiB of preloaded posters.
+
+### Blocker — image-LCP pages cap at 99 mobile under Lighthouse 13.6 simulation
+
+Lighthouse's Lantern simulator (`LargestContentfulPaint.getOptimisticGraph`)
+uses `isNotLowPriorityImageNode` for pages whose LCP element is an image.
+Unlike the text-LCP path (which reuses the FCP graph and excludes non-render
+blocking scripts), this graph includes any network/CPU node that finished
+before the observed LCP — including Next.js's deferred runtime scripts
+(`framework`, `main`, `_app`).
+
+Trace/debug evidence on `/gallery`:
+
+- Observed LCP 45–62 ms; scripts evaluate at ~39–64 ms, inside a main-thread
+  task that starts before the LCP cutoff, so they stay in the simulated graph.
+- Simulated LCP is dominated by `framework` (45.6 KiB), `main` (40.3 KiB),
+  `_app` (40.0 KiB), CSS (16.8 KiB) and the hero image (34.7 KiB), ending at
+  ~2.25 s.
+- Experiments with `--blocked-url-patterns`:
+  - block all `_next/static/chunks`: LCP **1681 ms**, perf **100**
+  - block `_app` + page/shared chunks: LCP **2041 ms**, perf **99**
+  - block `framework` only: LCP **2032 ms**, perf **99**
+  - block `main` only: LCP **2056 ms**, perf **99**
+
+So even removing all of the site's own JavaScript leaves the Next.js
+runtime + CSS + image floor at ~2.03 s (perf 99). Reaching 100 on `/gallery`,
+`/photos`, `/movies` (and `/outfits`/`/uses`, whose LCP is an image or
+animated scene fallback) requires one of these decisions from the owner:
+
+1. Change the LCP element to text (visual/design change), or
+2. Remove/defer Next.js runtime scripts/hydration on those routes
+   (architecture change; breaks interactivity), or
+3. Accept 99 mobile on image-LCP routes while desktop is 100.
+
