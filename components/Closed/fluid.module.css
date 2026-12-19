@@ -1,0 +1,299 @@
+.deck {
+  --cap: calc(var(--safe) + 62px);
+  --line: clamp(92px, 15dvh, 145px);
+  --caption: clamp(64px, 12dvh, 122px);
+  --edge: clamp(30px, 8vw, 64px);
+  position: relative;
+  isolation: isolate;
+  /* Focusing a play button must never scroll the deck between slides. */
+  overflow: clip;
+  height: clamp(
+    calc(var(--cap) + var(--line) + 180px),
+    78dvh,
+    100dvh - var(--bar) - 64px
+  );
+  border-radius: 0 0 var(--edge) var(--edge);
+  color: #fff6dd;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.cover {
+  --tone: #cd391b;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 34% 70%, #ffb13340, transparent 65%),
+    linear-gradient(135deg, #24060024, transparent 45%, #22041a21), var(--tone);
+}
+[data-glide="true"] .cover {
+  border-radius: 0 0 var(--edge) var(--edge);
+}
+.cover[data-word="AIR"] {
+  --tone: #176858;
+}
+.cover[data-word="FLOW"] {
+  --tone: #b62853;
+}
+.cover[data-word="REST"] {
+  --tone: #343da9;
+}
+.cover[data-word="HUM"] {
+  --tone: #663c88;
+}
+.cover[aria-hidden="true"] {
+  pointer-events: none;
+}
+.inner {
+  width: var(--wrap);
+  height: 100%;
+  margin: auto;
+  display: grid;
+  grid-template-rows: var(--caption) minmax(0, 1fr) var(--line);
+  padding-top: var(--cap);
+}
+.eyebrow {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  letter-spacing: -0.015em;
+  font-size: clamp(14px, 1.25vw, 17px);
+}
+.minutes {
+  font-size: clamp(38px, 5dvh, 62px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  overflow: hidden;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  font-size: clamp(14px, 1.5vw, 18px);
+  letter-spacing: -0.02em;
+}
+.pager {
+  position: absolute;
+  top: calc(var(--cap) + var(--caption) - 44px);
+  right: calc((100% - var(--wrap)) / 2 - 12px);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.pager > span {
+  overflow: hidden;
+  white-space: pre;
+}
+.pager button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.type {
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  align-self: stretch;
+  align-items: center;
+  touch-action: pan-y pinch-zoom;
+}
+.inner .type {
+  margin: clamp(10px, 2.1dvh, 28px) -2% clamp(22px, 4dvh, 54px);
+  width: 104%;
+  cursor: grab;
+}
+.inner .type:active {
+  cursor: grabbing;
+}
+.type > span {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  pointer-events: none;
+}
+.type svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+.feature {
+  border-top: 1px solid #fff6dd70;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 1dvh;
+}
+.feature h1 {
+  font-size: clamp(28px, 4.4vw, 52px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.048em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+.feature span {
+  display: block;
+  margin-top: 5px;
+  font-size: clamp(13px, 1.4vw, 17px);
+  letter-spacing: -0.01em;
+}
+.feature .play {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: clamp(80px, 10vw, 115px);
+  height: clamp(50px, 6.6dvh, 68px);
+  color: var(--tone);
+  background: #fff6dd;
+  border-radius: 100px;
+  box-shadow: 0 0 30px #ffdfab2b;
+}
+.play svg {
+  transition: transform 0.16s var(--ease-out);
+}
+.modes {
+  width: var(--wrap);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin: clamp(6px, 1.65dvh, 22px) auto 0;
+}
+.modes button {
+  height: 44px;
+  position: relative;
+  white-space: nowrap;
+  font-size: clamp(12px, 3.1vw, 16px);
+  color: #aaa7a1;
+}
+.modes [aria-pressed="true"] {
+  color: #fff6dd;
+}
+.modes button span {
+  position: absolute;
+  height: 6px;
+  bottom: 1px;
+  left: calc(50% - 8px);
+  width: 16px;
+  border-radius: 50% 60% 45% 55% / 65% 48% 58% 50%;
+  background: var(--butter);
+}
+.modes .check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  color: #fff6dd;
+}
+.check svg {
+  width: 1.2em;
+  color: var(--butter);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .check svg {
+    transition: transform 0.16s var(--ease-out);
+  }
+  .check:active svg {
+    transform: rotate(24deg);
+  }
+}
+.check:after {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  border: 1px solid #fff5;
+  border-radius: 99px;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .check:hover svg {
+    transform: rotate(24deg);
+  }
+  .modes button:hover {
+    color: #fff;
+  }
+  .feature .play:hover svg {
+    transform: scale(1.08);
+  }
+  .pager button:hover {
+    opacity: 0.7;
+  }
+}
+@media (min-width: 720px) {
+  .modes {
+    gap: clamp(24px, 4vw, 50px);
+    justify-content: flex-start;
+  }
+  .modes .check {
+    margin-left: auto;
+    padding: 0 16px;
+  }
+  .inner .type {
+    width: min(104%, 137dvh);
+    justify-self: center;
+  }
+}
+@media (max-width: 365px) {
+  .modes button {
+    font-size: 11px;
+  }
+  .modes .check {
+    padding: 0 6px;
+  }
+}
+@media (max-height: 640px) {
+  .deck {
+    --cap: calc(var(--safe) + 48px);
+    --line: 85px;
+  }
+  .minutes {
+    font-size: 30px;
+  }
+  .feature h1 {
+    font-size: 24px;
+  }
+  .feature .play {
+    height: 44px;
+    width: 72px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .minutes {
+    display: inline;
+    font-size: inherit;
+    letter-spacing: inherit;
+    margin-left: 7px;
+  }
+  .eyebrow {
+    display: block;
+    line-height: 44px;
+  }
+  .deck {
+    --caption: 44px;
+    --cap: calc(var(--safe) + 44px);
+    height: max(190px, 100dvh - var(--bar) - 58px);
+  }
+  .inner {
+    grid-template-columns: 47% 1fr;
+    grid-template-rows: 44px 1fr;
+    column-gap: 6%;
+  }
+  .eyebrow {
+    grid-column: 1/-1;
+  }
+  .inner .type {
+    width: 100%;
+    margin: 4px 0 24px;
+  }
+  .feature {
+    border: 0;
+    padding-bottom: 18px;
+  }
+  .modes {
+    margin-top: 3px;
+  }
+}

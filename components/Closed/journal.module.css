@@ -1,0 +1,209 @@
+.journal {
+  display: grid;
+  /* Leave the day strip in place when adjacent dates have different logs.
+     Longer practice lists continue in the sheet's scroll container. */
+  height: 100%;
+  grid-template-rows: minmax(min-content, 1fr) clamp(174px, 28dvh, 256px);
+}
+.cover {
+  color: #271844;
+  background: var(--lavender);
+  border-radius: 0 0 var(--edge) var(--edge);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  overflow: clip;
+}
+.scene {
+  width: min(var(--line-width), 850px);
+  margin: clamp(12px, 2.2dvh, 38px) auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  text-align: center;
+}
+.date,
+.sky {
+  display: grid;
+  place-items: center;
+  gap: clamp(12px, 2.4dvh, 30px);
+}
+.digits,
+.sky > svg {
+  height: min(33vw, 25dvh, 300px);
+  width: min(39vw, 31dvh, 360px);
+  margin: 0;
+}
+.digits[data-single="true"] {
+  width: min(24vw, 21dvh, 210px);
+}
+.date em {
+  font:
+    italic clamp(18px, 4.9vw, 38px)/1 "Times New Roman",
+    Times,
+    serif;
+  letter-spacing: -0.04em;
+}
+.sky span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: clamp(13px, 1.8vw, 20px);
+  letter-spacing: -0.02em;
+}
+.sky span svg {
+  color: var(--cream);
+}
+.days {
+  display: flex;
+  width: min(96%, 810px);
+  margin: 0 auto clamp(18px, 4dvh, 44px);
+  padding-top: clamp(14px, 2.6dvh, 30px);
+  border-top: 1px solid #27184440;
+}
+.days button {
+  position: relative;
+  height: clamp(66px, 9dvh, 88px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: clamp(18px, 2.5vw, 26px);
+  border-radius: 50px;
+  letter-spacing: -0.035em;
+}
+.days button span {
+  font-size: clamp(12px, 1.55vw, 16px);
+  letter-spacing: -0.02em;
+}
+.days [aria-pressed="true"] {
+  background: #271844;
+  color: var(--cream);
+}
+.days [data-logged="true"]:after {
+  content: "";
+  position: absolute;
+  bottom: 7%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.entries {
+  width: min(var(--line-width), 640px);
+  margin: 0 auto;
+  align-self: start;
+  padding: clamp(18px, 3.2dvh, 40px) 0 var(--bottom-gap);
+}
+.entries > button {
+  width: 100%;
+}
+.entries > button:disabled {
+  opacity: 0.65;
+}
+.entries > button span,
+.entries p,
+.entries section,
+.entries h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.entries > button span svg,
+.entries p svg {
+  width: 1.18em;
+  flex: none;
+}
+.entries section {
+  margin: clamp(18px, 3dvh, 38px) 0 10px;
+  justify-content: space-between;
+}
+.entries h3 {
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+.entries h3 span {
+  color: var(--lavender);
+  font:
+    italic 1em "Times New Roman",
+    Times,
+    serif;
+}
+.entries section button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #272623;
+}
+.entries p {
+  border-top: 1px solid #fff3;
+  padding: 16px 0;
+  overflow-wrap: anywhere;
+}
+.entries p svg {
+  color: var(--lavender);
+}
+@media (hover: hover) and (pointer: fine) {
+  .days button[aria-pressed="false"]:hover {
+    background: #fff3;
+  }
+  .entries section button:hover {
+    background: #45423a;
+  }
+}
+@media (max-width: 650px) {
+  .days button:nth-child(-n + 2),
+  .days button:nth-last-child(-n + 2) {
+    display: none;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .journal {
+    grid-template-columns: 57% 43%;
+    grid-template-rows: 1fr;
+  }
+  .cover {
+    border-radius: 0 var(--edge) var(--edge) 0;
+    align-self: start;
+    min-height: calc(100dvh - max(10px, env(safe-area-inset-top)));
+  }
+  .scene {
+    margin: 10px auto;
+  }
+  .digits,
+  .sky > svg {
+    height: min(25dvh, 15vw);
+    width: min(30dvh, 17vw);
+  }
+  .sky span {
+    font-size: 11px;
+  }
+  .date em {
+    font-size: 17px;
+  }
+  .days {
+    margin-bottom: 10px;
+    padding-top: 8px;
+  }
+  .days button {
+    height: 58px;
+    font-size: 16px;
+  }
+  .days button:nth-child(-n + 2),
+  .days button:nth-last-child(-n + 2) {
+    display: none;
+  }
+  .entries,
+  .cover {
+    --pad: 14px;
+    --line-width: calc(100% - 28px);
+  }
+  .entries {
+    align-self: start;
+  }
+}

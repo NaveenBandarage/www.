@@ -1,0 +1,159 @@
+[
+  {
+    "id": "here",
+    "mode": "Meditate",
+    "title": "Right Here",
+    "duration": 6,
+    "cues": [
+      [2, "Welcome. Take a moment to find a comfortable seat, or lie down."],
+      [13, "You can close your eyes, or let your gaze rest on one spot."],
+      [26, "Feel the surface beneath you. Where does your weight meet it?"],
+      [44, "Let that surface take a little more of your weight."],
+      [64, "Now, see where you feel your breath most clearly."],
+      [
+        78,
+        "It might be the cool air at your nose, or the movement of your shirt against your belly."
+      ],
+      [
+        99,
+        "Choose one of those places. Stay with the feeling there for a few breaths."
+      ],
+      [134, "See if you can notice the very beginning of the next breath."],
+      [156, "And follow it, all the way to the end."],
+      [186, "At some point, you may find yourself halfway through a thought."],
+      [
+        199,
+        "That moment of noticing is part of the practice. Feel the next breath as it comes."
+      ],
+      [231, "For a little while, I'll leave you here to practice on your own."],
+      [
+        290,
+        "Now let your attention widen. Feel your hands, your feet, and the length of your back."
+      ],
+      [314, "Listen for a sound in the room around you."],
+      [335, "Let a little movement come back into your fingers."],
+      [346, "When you're ready, lift your gaze. Take your time."]
+    ],
+    "takes": { "99": 13858, "290": 14049 }
+  },
+  {
+    "id": "tide",
+    "mode": "Breathe",
+    "title": "A Quiet Tide",
+    "duration": 3,
+    "cues": [
+      [
+        2,
+        "Let your shoulders rest. Give yourself a moment to breathe at your own pace."
+      ],
+      [17, "If it feels comfortable, rest one hand on your ribs."],
+      [
+        30,
+        "Feel your hand move as you breathe in. And settle as you breathe out."
+      ],
+      [
+        49,
+        "Notice how the movement changes direction, like water at the edge of the shore."
+      ],
+      [
+        68,
+        "This time, follow the breath out. Feel your ribs soften under your hand."
+      ],
+      [
+        90,
+        "For the next few breaths, see if you can feel that turn, from rising to falling."
+      ],
+      [
+        123,
+        "If your attention has drifted, come back to the warmth of your hand."
+      ],
+      [144, "Let your hand rest by your side again."],
+      [
+        160,
+        "Notice how it feels to breathe, now that you're simply listening."
+      ],
+      [171, "Take that easy rhythm with you."]
+    ],
+    "takes": { "2": 24761, "144": 14903 }
+  },
+  {
+    "id": "unfold",
+    "mode": "Move",
+    "title": "Unfold",
+    "duration": 4,
+    "cues": [
+      [2, "Find a comfortable seat and rest your hands in your lap."],
+      [
+        13,
+        "We'll explore a few small movements. Feel free to skip anything that doesn't feel good."
+      ],
+      [
+        29,
+        "Start with your fingertips. Notice where they touch your clothing, or each other."
+      ],
+      [47, "Slowly curl the fingers of one hand toward your palm."],
+      [59, "Now let them open, one at a time."],
+      [75, "Try the same thing with your other hand. Curl the fingers gently."],
+      [89, "And slowly let them open again."],
+      [
+        104,
+        "Now try both hands together. Take as long as you like to close them, and open them."
+      ],
+      [
+        133,
+        "Let your hands be still. Is there any warmth or tingling in the palms?"
+      ],
+      [
+        153,
+        "If you'd like, lift your shoulders just a little, then let them settle back down."
+      ],
+      [176, "Once more, at your own pace. A small lift, and a gentle release."],
+      [200, "Feel the weight of both arms, all the way down to your fingers."],
+      [223, "Look around you. Notice what your hands reach for next."]
+    ]
+  },
+  {
+    "id": "distance",
+    "mode": "Sound",
+    "title": "Near and Far",
+    "duration": 5,
+    "cues": [
+      [
+        3,
+        "Settle into a position you can stay in for a few minutes. Let your eyes rest."
+      ],
+      [18, "Begin by listening to the sound of my voice."],
+      [30, "As my voice fades, notice which sound takes its place."],
+      [
+        54,
+        "Choose one sound. Listen to the way it changes, even as you follow it."
+      ],
+      [
+        83,
+        "Does it have a clear edge, or does it blend into the sounds around it?"
+      ],
+      [111, "Now, listen for the most distant sound you can hear."],
+      [
+        140,
+        "Bring your attention closer. You might hear your breath, or the rustle of your clothes."
+      ],
+      [
+        170,
+        "See if you can hear something close to you, and something far away, at the same time."
+      ],
+      [
+        202,
+        "Let the sounds come and go. For a while, there's no need to choose between them."
+      ],
+      [
+        256,
+        "As you listen, feel the places where your body meets the surface beneath you."
+      ],
+      [
+        277,
+        "When you're ready, open your eyes. Listen for one more sound before you move."
+      ]
+    ],
+    "takes": { "54": 16813, "170": 16929, "277": 17036 }
+  }
+]
