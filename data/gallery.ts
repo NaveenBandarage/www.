@@ -20,7 +20,14 @@ export interface GalleryPhoto {
   location?: string;
   date?: string;
   camera?: string;
+  focalLength?: string;
   exposure?: string;
+  /** Exposure and ISO are illustrative estimates, not recovered EXIF. */
+  settingsEstimated?: boolean;
+  /** Coordinates identify an inferred area, not the recorded shooting position. */
+  locationApproximate?: boolean;
+  settingsNote?: string;
+  locationNote?: string;
   palette?: string[];
 }
 
