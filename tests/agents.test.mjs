@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { tmpdir } from "node:os";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { MockAgent, getGlobalDispatcher, setGlobalDispatcher } from "undici";
 import {
   agentName,
   requestGroup,
@@ -167,6 +168,38 @@ test("guest book validates form and JSON input", () => {
     { on_behalf_of: 123 },
   ])
     assert.throws(() => parseEntry({ ...entry, ...overrides }));
+});
+
+test("guest book reads request uncompressed blobs for strong ETags", async (t) => {
+  const original = getGlobalDispatcher();
+  const mock = new MockAgent();
+  mock.disableNetConnect();
+  setGlobalDispatcher(mock);
+  t.after(async () => {
+    setGlobalDispatcher(original);
+    await mock.close();
+  });
+  const env = process.env;
+  let store;
+  try {
+    process.env = {
+      GUESTBOOK_BLOB_READ_WRITE_TOKEN: "vercel_blob_rw_test_fake",
+    };
+    store = await import("../lib/guestbook-store.mjs?blob");
+  } finally {
+    process.env = env;
+  }
+  const blobs = mock.get("https://test.private.blob.vercel-storage.com");
+  for (const name of ["counts", "approved"]) {
+    blobs
+      .intercept({
+        path: `/guestbook/v1/${name}.json?cache=0`,
+        headers: { "accept-encoding": "identity" },
+      })
+      .reply(200, {}, { headers: { etag: '"original"' } });
+  }
+  assert.deepEqual(await store.publicBook(), { checkIns: [], entries: [] });
+  mock.assertNoPendingInterceptors();
 });
 
 test("private entries and identifying fields never appear in the public guest book", async (t) => {
