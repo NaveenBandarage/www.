@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import SiteImage from "../components/SiteImage";
 import Script from "next/script";
 import type { GetStaticProps } from "next";
 import { head } from "@vercel/blob";
@@ -92,7 +92,7 @@ export default function UGC({ stats }: Props) {
           </dt>
           <dd className="list-content">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
-              <Image
+              <SiteImage
                 src="/ugc.jpeg"
                 alt="Naveen Bandarage"
                 width={96}

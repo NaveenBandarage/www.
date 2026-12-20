@@ -1,6 +1,6 @@
 import { AnimatePresence, m } from "framer-motion";
 import useReducedMotion from "../../lib/useReducedMotion";
-import Image from "next/image";
+import SiteImage from "../SiteImage";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GalleryPhoto } from "../../data/gallery";
@@ -240,7 +240,7 @@ export default function Gallery({ photos }: GalleryProps) {
             transition={{ duration: shouldReduceMotion ? 0 : 0.45 }}
           >
             {activePhoto.src ? (
-              <Image
+              <SiteImage
                 priority={activeIndex === 0}
                 fetchPriority={activeIndex === 0 ? "high" : "auto"}
                 fill
@@ -280,7 +280,7 @@ export default function Gallery({ photos }: GalleryProps) {
               onClick={() => setActiveIndex(index)}
             >
               {photo.src ? (
-                <Image
+                <SiteImage
                   fill
                   src={photo.src}
                   alt=""

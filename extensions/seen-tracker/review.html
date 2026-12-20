@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Seen · Reading tracker</title>
+    <link rel="stylesheet" href="review.css" />
+    <script src="review.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Reading, collected.</h1>
+      <p>
+        Chapters appear after 30 seconds in a visible tab. Mark them read to
+        share them on Seen.
+      </p>
+      <details>
+        <summary>Sync settings</summary>
+        <form id="settings">
+          <label
+            >Website endpoint<input id="endpoint" type="url" required /></label
+          ><label
+            >Private sync token<input
+              id="token"
+              type="password"
+              autocomplete="off"
+              minlength="32"
+              required /></label
+          ><button>Save settings</button>
+        </form>
+      </details>
+      <p id="status" role="status"></p>
+      <div id="queue"></div>
+    </main>
+  </body>
+</html>

@@ -12,6 +12,8 @@ dist/
 public/memory-explorer/
 public/rss.xml
 public/agent-files/
+public/_images/
+lib/generated/image-variants.js
 
 # Production
 /build
@@ -62,6 +64,7 @@ jspm_packages/
 .yarn-integrity
 
 # dotenv environment variables file
+.env*
 .env
 .env.local
 .env.development.local

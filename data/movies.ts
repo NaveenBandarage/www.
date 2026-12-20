@@ -3,6 +3,7 @@ interface MovieDetails {
   id: string;
   title: string;
   seenInTheatres?: boolean;
+  watchedAtHome?: boolean;
   /** Optional poster URL or path; run bun scripts/update-movie-posters.ts to find artwork. */
   poster?: string;
   /** Optional link to the film's entry. */
@@ -19,6 +20,12 @@ export type Movie = MovieDetails & {
 };
 
 export const movies: Movie[] = [
+  {
+    id: "ray-gunn",
+    title: "Ray Gunn",
+    releaseYear: 2026,
+    watchedDate: "2026-12-18",
+  },
   {
     id: "dune-part-three",
     title: "Dune: Part Three",
@@ -37,6 +44,13 @@ export const movies: Movie[] = [
     title: "Prisoners",
     releaseYear: 2013,
     watchedDate: "2026-12-08",
+  },
+  {
+    id: "black-bag",
+    title: "Black Bag",
+    releaseYear: 2025,
+    watchedDate: "2026-12-05",
+    watchedAtHome: true,
   },
   {
     id: "elsinore",
@@ -250,6 +264,8 @@ export const movies: Movie[] = [
     seenInTheatres: true,
   },
   { id: "seven", title: "Se7en" },
+  { id: "the-social-network", title: "The Social Network", releaseYear: 2010 },
+  { id: "the-killer", title: "The Killer", releaseYear: 2023 },
   { id: "the-batman", title: "The Batman" },
   {
     id: "planet-of-the-apes-1968",

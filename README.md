@@ -37,11 +37,23 @@ the built-in `BlogImage` component in the MDX post:
 />
 ```
 
-Use the image's actual pixel dimensions and a meaningful description. Next.js
-resizes the image for the reader's screen and loads it lazily by default. For
-an image immediately visible at the top of a post, add `priority` to load it
-early. Images should be local, or hosted on a domain allowed in `next.config.js`.
-Regular Markdown images still work but do not receive these optimizations.
+Use the image's actual pixel dimensions and a meaningful description. Add
+`priority` to load an image early when it appears at the top of a post.
+
+## Image optimization
+
+The build generates responsive WebP files for JPEG, PNG, WebP, and AVIF images
+in `public/gallery/`, `public/blog/`, `public/uses/`, `public/outfits/`, and
+`public/books/`, plus small variants for raster files directly under
+`public/`. Commit the source image. The generated files are recreated on
+deployment and served directly, with no Vercel image transformations.
+
+For new components that display these images, use `SiteImage` and set
+`sizes` to match the displayed width when it varies by screen size. Blog posts
+get the same behavior through `BlogImage`. If you add an image while the dev
+server is already running, use `bun run build:images` to refresh the variants.
+SVGs, animations, regular Markdown images, and third-party images load from
+their source URLs. IMDb posters use the provider's smaller variants.
 
 ## Spotify now playing
 

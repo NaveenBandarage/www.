@@ -1,0 +1,88 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  width: 400px;
+  max-width: 100%;
+  margin: 0;
+  background: #111;
+  color: #eee;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+}
+main {
+  padding: 24px;
+}
+h1 {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+p {
+  color: #aaa;
+}
+details {
+  margin: 24px 0;
+}
+summary {
+  min-height: 44px;
+  cursor: pointer;
+}
+label {
+  display: block;
+  color: #bbb;
+  font-size: 12px;
+  margin: 14px 0;
+}
+input {
+  display: block;
+  width: 100%;
+  background: #222;
+  border: 1px solid #555;
+  color: #fff;
+  border-radius: 4px;
+  padding: 10px;
+  font-size: 16px;
+}
+button {
+  border: 1px solid #666;
+  border-radius: 4px;
+  background: #eee;
+  color: #111;
+  padding: 9px 12px;
+  min-height: 44px;
+  cursor: pointer;
+  font: inherit;
+}
+button + button {
+  margin-left: 8px;
+  background: transparent;
+  color: #bbb;
+}
+article {
+  padding: 20px 0;
+  border-top: 1px solid #444;
+}
+h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+article a {
+  color: #ddd;
+  overflow-wrap: anywhere;
+}
+article p {
+  font-size: 12px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+#status {
+  color: #ddd;
+}

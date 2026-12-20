@@ -8,6 +8,8 @@ export interface Book {
   /** Site-hosted cover image, served directly from public/books. */
   coverSrc?: string;
   readYear?: number;
+  /** Actual finish date (YYYY-MM-DD), when known. Used by the Seen calendar. */
+  readDate?: string;
   year?: number;
   description?: string;
   genre?: string;

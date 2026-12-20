@@ -23,7 +23,7 @@ export function addBooks(seed, sourceText) {
     const id = `website:book:${fields.id}`;
     const status = { reading: "Currently reading", read: "Read", "want-to-read": "Want to read" }[fields.status];
     if (!status) throw new Error(`Unknown book status: ${fields.status}`);
-    const content = `${fields.title} by ${fields.author}. ${status}${fields.readYear ? ` in ${fields.readYear}` : ""}.`;
+    const content = `${fields.title} by ${fields.author}. ${status}${fields.readDate ? ` on ${fields.readDate}` : fields.readYear ? ` in ${fields.readYear}` : ""}.`;
     result.nodes.push({ id: sourceId, title: `${fields.title} — bookshelf source`, type: "source", parent: "sources", content: `https://www.naveenbandarage.com/books\n\n${content}`, kind: "Published bookshelf", scope: "Published website", evidence: "Bookshelf" });
     result.nodes.push({ id, title: fields.title, type: "memory", parent: "website:books", content, source_ids: [sourceId], tags: ["books", fields.status], status: "active", evidence: "Bookshelf", scope: "Published website" });
     result.edges.push({ from: id, to: sourceId, type: "supported_by" });

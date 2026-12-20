@@ -17,33 +17,7 @@ const nextConfig = {
         : "",
   },
   images: {
-    formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "m.media-amazon.com",
-      },
-      {
-        protocol: "https",
-        hostname: "**.digitaloceanspaces.com",
-      },
-      {
-        protocol: "https",
-        hostname: "books.google.com",
-      },
-      {
-        protocol: "https",
-        hostname: "assets.literal.club",
-      },
-      {
-        protocol: "https",
-        hostname: "covers.openlibrary.org",
-      },
-      {
-        protocol: "https",
-        hostname: "**.spotifycdn.com",
-      },
-    ],
+    unoptimized: true,
   },
   async rewrites() {
     return {
@@ -94,6 +68,15 @@ const nextConfig = {
         source,
         headers: [{ key: "Content-Type", value: "text/markdown; charset=utf-8" }],
       })),
+      {
+        source: "/_images/:file",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
       {
         source: "/rss.xml",
         headers: [{ key: "Content-Type", value: "application/rss+xml; charset=utf-8" }],

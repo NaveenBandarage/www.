@@ -1,5 +1,5 @@
 import { AnimatePresence, m } from "framer-motion";
-import Image from "next/image";
+import SiteImage from "../SiteImage";
 import { useEffect, useId, useRef, useState } from "react";
 import useReducedMotion from "../../lib/useReducedMotion";
 import { usesItems } from "../../lib/uses";
@@ -125,7 +125,7 @@ export default function UsesGallery() {
                 aria-label={`About ${item.name} by ${item.brand}`}
               >
                 <span className={styles.thumbnail}>
-                  <Image
+                  <SiteImage
                     src={`/uses/things/${item.image}`}
                     alt=""
                     width={240}
@@ -184,7 +184,7 @@ export default function UsesGallery() {
               aria-live="polite"
             >
               <div className={styles.detailImage}>
-                <Image
+                <SiteImage
                   src={`/uses/things/${selected.image}`}
                   alt={selected.name}
                   width={480}

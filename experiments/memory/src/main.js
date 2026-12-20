@@ -2,6 +2,7 @@ import "./style.css";
 import { createPaintTrail } from "./paint-trail.js";
 import { relationshipsFor } from "./relationships.js";
 import { initialWorkspace } from "./personal-memory.js";
+import { addReadingMemory } from "./reading-memory.js";
 import { revealMemory } from "./graph-model.js";
 import { memorySeason } from "./seasons.js";
 import { displayDate, memoryTimeline, memoryTimestamp } from "./timeline.js";
@@ -1267,7 +1268,13 @@ async function loadPersonalMemory() {
   const response = await fetch(`${import.meta.env.BASE_URL}naveen-memory.json`, { cache: "no-cache" });
   if (!response.ok)
     throw Error("Naveen’s interest tree could not load. Reload to try again.");
-  return validateMemory(await response.json());
+  const seed = await response.json();
+  // Refresh live reading on each visit. A failed refresh preserves the baked seed.
+  try {
+    const reading = await fetch("/api/reading", { cache: "no-store", signal: AbortSignal.timeout(5000) });
+    if (reading.ok) return validateMemory(addReadingMemory(seed, (await reading.json()).entries));
+  } catch { /* Keep published build records when the live source is unavailable. */ }
+  return validateMemory(seed);
 }
 async function boot() {
   try {

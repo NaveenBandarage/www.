@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SiteImage from "../SiteImage";
 import type { GalleryPhoto } from "../../data/gallery";
 import { photoGroups, photoTransitionName } from "../../lib/photos";
 import PhotoLink from "../PhotoLink";
@@ -49,7 +49,7 @@ export default function PhotoCollection({ photos }: PhotoCollectionProps) {
                       className="photo-thumbnail relative inline-flex max-h-40 max-w-full rotate-[-1deg] rounded-[2px] bg-white p-1 shadow-[0_2px_8px_rgba(0,0,0,0.18)] transition-transform duration-200 group-hover:rotate-0 group-hover:-translate-y-1 motion-reduce:transition-none sm:max-h-48"
                       style={{ viewTransitionName: photoTransitionName(photo) }}
                     >
-                      <Image
+                      <SiteImage
                         src={photo.src}
                         alt={photo.alt}
                         width={photo.width}
