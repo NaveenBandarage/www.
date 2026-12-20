@@ -16,6 +16,7 @@ import SiteUpdate from "../components/SiteUpdate";
 import InteractionSounds from "../components/InteractionSounds";
 import ThemeProvider from "../components/ThemeProvider";
 import ThemeToggle from "../components/ThemeToggle";
+import TextSelection from "../components/TextSelection";
 import LinkPreview from "../components/LinkPreview";
 
 const loadMotionFeatures = () =>
@@ -118,6 +119,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
           </LazyMotion>
         </MotionConfig>
 
+        {!isGtaExperiment && <TextSelection />}
         {!isGtaExperiment ? <SmoothScroll /> : null}
         <Analytics />
         <SpeedInsights />

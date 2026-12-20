@@ -1,0 +1,86 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  user-select: none;
+  color: #0a84ff;
+}
+.bands {
+  opacity: 0.34;
+}
+.bands > div,
+.handle,
+.handle::before {
+  position: absolute;
+  background: currentColor;
+}
+.bands > div {
+  border-radius: 3px;
+}
+.handle {
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+}
+.handle::before {
+  content: "";
+  left: -4px;
+  bottom: calc(100% - 2px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #00000059;
+}
+.handle:last-child::before {
+  top: calc(100% - 2px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bands > div {
+    animation: fade 120ms ease-out;
+  }
+  .handle {
+    animation: grow 180ms var(--ease-out);
+  }
+  .handle::before {
+    animation: pop 340ms cubic-bezier(0.34, 1.7, 0.5, 1) 60ms backwards;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+.letter {
+  position: absolute;
+  opacity: 0;
+  animation: flash 190ms steps(1, end);
+}
+@keyframes flash {
+  0% {
+    opacity: 0.95;
+  }
+  20% {
+    opacity: 0.85;
+    transform: translateX(25%) scaleX(0.5);
+  }
+  45% {
+    opacity: 0.65;
+    transform: translateY(-15%) scaleY(0.35);
+  }
+  70% {
+    opacity: 0.4;
+    transform: translateX(-20%) scaleX(0.35);
+  }
+}
