@@ -578,6 +578,11 @@ export const movies: Movie[] = [
     seenInTheatres: true,
   },
   {
+    id: "edge-of-tomorrow",
+    title: "Edge of Tomorrow",
+    releaseYear: 2014,
+  },
+  {
     id: "my-hero-academia-unspecified",
     title: "My Hero Academia: World Heroes’ Mission (likely)",
     dateNote: "Watched November 25, likely 2021",
