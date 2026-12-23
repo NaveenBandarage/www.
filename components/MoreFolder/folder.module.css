@@ -1,0 +1,256 @@
+.root {
+  --glass: rgb(248 249 252 / 88%);
+  --line: rgb(0 0 0 / 10%);
+  --shine: rgb(255 255 255 / 80%);
+  --muted: #606169;
+  --hover: rgb(0 0 0 / 6%);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:global(.dark) .root {
+  --glass: rgb(42 43 47 / 92%);
+  --line: rgb(255 255 255 / 11%);
+  --shine: rgb(255 255 255 / 14%);
+  --muted: #c3c3c7;
+  --hover: rgb(255 255 255 / 10%);
+}
+.trigger {
+  z-index: 11;
+}
+.trigger::before {
+  content: "";
+  position: absolute;
+  inset: -4px -8px;
+  border-radius: inherit;
+  z-index: -1;
+}
+.folder {
+  position: absolute;
+  left: 0;
+  top: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  transform-origin: 50% 85%;
+  transition: transform 180ms var(--ease);
+}
+.folder::before,
+.folder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: center / contain no-repeat url("/finder/folder.png");
+  transition: opacity 140ms ease;
+}
+.folder::after {
+  background-image: url("/finder/open.png");
+  opacity: 0;
+}
+.root[open] .folder::before {
+  opacity: 0;
+}
+.root[open] .folder::after {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover .folder {
+    transform: rotate(-6deg) translateY(-1px);
+  }
+  .trigger:hover .folder::before {
+    opacity: 0;
+  }
+  .trigger:hover .folder::after {
+    opacity: 1;
+  }
+  .item:hover .art span {
+    transform: translateY(-3px);
+  }
+  .item:hover .label {
+    background: var(--hover);
+  }
+  .close:hover span {
+    color: #780800;
+  }
+}
+.root .trigger:active .folder {
+  transform: scale(0.92);
+  transition-duration: 80ms;
+}
+/* Before hydration the native disclosure can expand in the footer flow. */
+.root:not([data-expanded]) .panel {
+  position: static;
+  width: min(334px, 100vw - 48px);
+  margin-top: 12px;
+}
+.root:not([data-expanded]) .panel::after,
+.root:not([data-expanded]) .close,
+.root:not([data-expanded]) .lights {
+  display: none;
+}
+.panel {
+  position: absolute;
+  z-index: 10;
+  bottom: calc(100% + 16px);
+  left: var(--left, auto);
+  right: 0;
+  width: min(334px, 100vw - 24px);
+  transform-origin: top left;
+  font:
+    13px/1.3 -apple-system,
+    BlinkMacSystemFont,
+    "Inter",
+    system-ui,
+    sans-serif;
+  letter-spacing: normal;
+}
+.root[data-below="true"] .panel {
+  bottom: auto;
+  top: calc(100% + 16px);
+}
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 8px;
+  left: clamp(16px, calc(var(--origin, 90%) - 8px), 100% - 32px);
+  top: calc(100% - 1px);
+  background: var(--glass);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.root[data-below="true"] .panel::after {
+  top: -7px;
+  transform: rotate(180deg);
+}
+.window {
+  position: relative;
+  overflow: auto;
+  max-height: var(--room, 80svh);
+  overscroll-behavior: contain;
+  border-radius: 16px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+  box-shadow:
+    inset 0 0 0 1px var(--shine),
+    0 0 0 1px #0002,
+    0 3px 8px #0001,
+    0 14px 38px -6px #0004;
+  color: #222328;
+  text-align: center;
+}
+:global(.dark) .window {
+  color: #f8f8fa;
+}
+.toolbar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 38px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  background: linear-gradient(#ffffff14, #00000006);
+}
+.close {
+  position: absolute;
+  left: 3px;
+  top: 1px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+.close span,
+.lights,
+.lights::after {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.6px #0002;
+}
+.close span {
+  background: #ff5f57;
+  color: transparent;
+  font: 600 12px/11px system-ui;
+}
+.lights {
+  position: absolute;
+  left: 34px;
+  background: #ffbd2e;
+}
+.lights::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  background: #28c840;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 12px 13px;
+  row-gap: 8px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0;
+  border-radius: 9px;
+}
+.art,
+.art span {
+  display: block;
+  width: 58px;
+  height: 58px;
+}
+.art span {
+  background: center/contain no-repeat;
+  filter: drop-shadow(0 1px 1px #0002);
+  transition: transform 180ms var(--ease);
+}
+.item:active .art span {
+  transform: scale(0.94);
+  transition-duration: 80ms;
+}
+.label {
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+.item:is(:focus-visible, :active, [aria-current]) .label {
+  background: #0868db;
+  color: white;
+}
+.status {
+  border-top: 1px solid var(--line);
+  padding: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .root .trigger .folder,
+  .root .trigger .folder::before,
+  .root .trigger .folder::after,
+  .root .item .art span {
+    transform: none;
+    transition: none;
+  }
+}
+
+.window [data-strip] {
+  transform-origin: top left;
+}
+.panel[data-warp] {
+  filter: drop-shadow(0 6px 10px #0002);
+}
+.panel[data-warp] .window {
+  background: #f5f6f9;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  overflow: hidden;
+}
+:global(.dark) .panel[data-warp] .window {
+  background: #292a2e;
+}
+.panel[data-warp]::after {
+  opacity: 0;
+}

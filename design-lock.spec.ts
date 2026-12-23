@@ -122,12 +122,40 @@ test.describe("interactions", () => {
       .not.toBe(firstPanel);
   });
 
+  test("hovering More temporarily hides the Home highlight", async ({ page }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    const home = page.locator('footer nav a[href="/"]');
+    const highlight = home.locator('span[aria-hidden="true"]');
+    const more = page.locator("footer summary");
+    await expect(highlight).toBeVisible();
+    await more.hover();
+    await expect(highlight).toBeHidden();
+    await expect(more.locator("[data-navigation-pill]")).toBeVisible();
+    await expect(home).toHaveAttribute("aria-current", "page");
+    await page.mouse.move(2, 2);
+    await expect(highlight).toBeVisible();
+  });
+
   test("footer More navigation opens", async ({ page }) => {
     await page.goto("/about", { waitUntil: "domcontentloaded" });
     const details = page.locator("footer details.footer-more");
-    await details.locator("summary").click();
+    const trigger = details.locator("summary");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    const blog = page.locator('footer nav a[href="/blog"]');
+    await expect(blog).toBeVisible();
+    expect((await trigger.boundingBox())!.y).toBe((await blog.boundingBox())!.y);
+    await trigger.click();
     await expect(details).toHaveAttribute("open", "");
-    await expect(details.getByRole("link", { name: "Fun" })).toBeVisible();
+    await expect(details.getByRole("link")).toHaveCount(6);
+    await details.getByRole("link", { name: "Seen" }).focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(details.getByRole("link", { name: "Fun" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(details.locator("summary")).toBeFocused();
+    await expect(details).not.toHaveAttribute("open", "");
+    await details.locator("summary").press("Enter");
+    await details.getByRole("button", { name: "Close folder" }).click();
+    await expect(details).not.toHaveAttribute("open", "");
   });
 
   test("movies year dialog opens and closes", async ({ page }) => {
@@ -158,6 +186,52 @@ test.describe("interactions", () => {
 
 test.describe("motion interactions", () => {
   test.use({ reducedMotion: "no-preference" });
+
+  test("footer pill slides between Photos and More", async ({ page }) => {
+    await page.goto("/about", { waitUntil: "domcontentloaded" });
+    const photos = page.locator('footer nav a[href="/photos"]');
+    const more = page.locator("footer summary");
+    await expect(more).toHaveAttribute("aria-expanded", "false");
+    await photos.hover();
+    const pill = "[data-navigation-pill]";
+    await expect(photos.locator(pill)).toHaveCSS("transform", "none");
+    for (const target of [more, photos]) {
+      await target.hover();
+      const moving = target.locator(pill);
+      await expect(moving).toBeAttached();
+      await expect(moving).not.toHaveCSS("transform", "none", { timeout: 500 });
+      await expect(moving).toHaveCSS("transform", "none");
+      await expect(page.locator(pill)).toHaveCount(1);
+    }
+    await more.click();
+    await page.mouse.move(2, 2);
+    await expect(more.locator(pill)).toBeVisible();
+  });
+
+  test("footer More folder reverses mid-close on narrow screens", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto("/about", { waitUntil: "domcontentloaded" });
+    const details = page.locator("footer details.footer-more");
+    const trigger = details.locator("summary");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await trigger.click();
+    const panel = details.locator(":scope > div");
+    await expect(panel).toHaveCSS("opacity", "1");
+    await expect(panel).toHaveCSS("transform", "none");
+    await trigger.click();
+    // Reopen while the window is still converging on the off-center icon.
+    await page.waitForFunction(() => {
+      const panel = document.querySelector("footer details.footer-more[open] > div");
+      return panel?.hasAttribute("data-warp") && panel.getBoundingClientRect().width < 100;
+    }, undefined, { timeout: 2000 });
+    await trigger.click();
+    await expect(panel).toHaveCSS("opacity", "1");
+    await expect(panel).toHaveCSS("transform", "none");
+    await expect(panel).not.toHaveAttribute("data-warp", "");
+    await expect(panel).toBeInViewport({ ratio: 1 });
+    await page.mouse.click(2, 2);
+    await expect(details).not.toHaveAttribute("open", "");
+  });
 
   test("signature intro can be skipped with Escape", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });

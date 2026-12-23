@@ -1,4 +1,5 @@
 import { AnimatePresence, m } from "framer-motion";
+import MoreFolder from "../MoreFolder";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useId, useState } from "react";
@@ -12,12 +13,14 @@ interface NavigationItem {
 
 interface NavigationLinksProps {
   items: NavigationItem[];
+  moreItems?: NavigationItem[];
   className?: string;
   linkClassName?: string;
 }
 
 export default function NavigationLinks({
   items,
+  moreItems,
   className = "",
   linkClassName = "text-sm",
 }: NavigationLinksProps) {
@@ -31,7 +34,56 @@ export default function NavigationLinks({
       ? pathname === "/"
       : pathname === href || pathname.startsWith(`${href}/`),
   )?.href;
-  const highlighted = hovered ?? focused ?? current;
+  const [moreOpen, setMoreOpen] = useState(false);
+  const highlighted = hovered ?? (moreOpen ? "more" : (focused ?? current));
+
+  function interactions(key: string) {
+    return {
+      onPointerEnter(event: React.PointerEvent) {
+        if (event.pointerType === "touch") return;
+        if (highlighted !== key) playNavigationHoverSound();
+        setHovered(key);
+      },
+      onPointerCancel: () => setHovered(null),
+      onFocus(event: React.FocusEvent) {
+        if (!event.target.matches(":focus-visible")) return;
+        if (!hovered && highlighted !== key) playNavigationHoverSound();
+        setFocused(key);
+      },
+    };
+  }
+
+  function pill(key: string) {
+    return (
+      <AnimatePresence initial={false}>
+        {highlighted === key ? (
+          <m.span
+            key="bubble"
+            data-navigation-pill=""
+            aria-hidden="true"
+            layoutId={`navigation-bubble-${id}`}
+            className="pointer-events-none absolute -inset-x-2 -inset-y-1 -z-10 rounded-full bg-neutral-200/70 dark:bg-white/[0.09]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={
+              reducedMotion
+                ? { duration: 0 }
+                : {
+                    layout: {
+                      type: "spring",
+                      stiffness: 450,
+                      damping: 38,
+                      mass: 0.65,
+                    },
+                    opacity: { duration: 0.12 },
+                  }
+            }
+          />
+        ) : null}
+      </AnimatePresence>
+    );
+  }
 
   return (
     <ul
@@ -53,47 +105,25 @@ export default function NavigationLinks({
                 ? "text-neutral-800 dark:text-white"
                 : "text-neutral-500 dark:text-silver-dark"
             } ${linkClassName}`}
-            onPointerEnter={(event) => {
-              if (event.pointerType === "touch") return;
-              if (highlighted !== href) playNavigationHoverSound();
-              setHovered(href);
-            }}
-            onPointerCancel={() => setHovered(null)}
-            onFocus={() => {
-              if (!hovered && highlighted !== href) playNavigationHoverSound();
-              setFocused(href);
-            }}
+            {...interactions(href)}
           >
-            <AnimatePresence initial={false}>
-              {highlighted === href ? (
-                <m.span
-                  key="bubble"
-                  aria-hidden="true"
-                  layoutId={`navigation-bubble-${id}`}
-                  className="pointer-events-none absolute -inset-x-2 -inset-y-1 -z-10 rounded-full bg-neutral-200/70 dark:bg-white/[0.09]"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={
-                    reducedMotion
-                      ? { duration: 0 }
-                      : {
-                          layout: {
-                            type: "spring",
-                            stiffness: 450,
-                            damping: 38,
-                            mass: 0.65,
-                          },
-                          opacity: { duration: 0.12 },
-                        }
-                  }
-                />
-              ) : null}
-            </AnimatePresence>
+            {pill(href)}
             {label}
           </Link>
         </li>
       ))}
+      {moreItems && (
+        <li className="shrink-0" {...interactions("more")}>
+          <MoreFolder
+            items={moreItems}
+            open={moreOpen}
+            setOpen={setMoreOpen}
+            highlighted={highlighted === "more"}
+          >
+            {pill("more")}
+          </MoreFolder>
+        </li>
+      )}
     </ul>
   );
 }
