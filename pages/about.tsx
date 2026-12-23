@@ -37,12 +37,14 @@ export default function About() {
               </div>
               <br />
               <div className="text-neutral-500 [font-variation-settings:'opsz'_14] dark:text-silver-dark">
-                I am a part of the team that helps speed up development within
-                Xero. We&#39;re solving complex problems around creating
-                services, provisioning infrastructure, and providing the
-                boilerplate code. Instead of having to start from scratch we
-                enable teams within Xero to focus on building awesome new
-                products.{" "}
+                I work across developer experience, site reliability and AI
+                engineering at Xero. I’ve built internal platforms that automate
+                infrastructure provisioning, simplify service creation and help
+                teams identify reliability risks. Lately, I’ve been building AI
+                agents that investigate production incidents, reason about what
+                went wrong and open pull requests with proposed fixes. I’m
+                responsible for how these agents behave in production and use
+                evals on real customer data to catch regressions before rollout.
               </div>
             </dd>
           </dl>
