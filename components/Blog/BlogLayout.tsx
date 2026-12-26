@@ -11,7 +11,7 @@ import ReadingBar from "./ReadingBar";
 
 const mdxComponents = { BlogImage, BlogXPost };
 
-const BlogLayout = ({ meta, source, readingTime }) => {
+const BlogLayout = ({ meta, source, readingTime, narration }) => {
   const router = useRouter();
 
   return (
@@ -21,7 +21,7 @@ const BlogLayout = ({ meta, source, readingTime }) => {
         <ScrollReveal delay={0.05}>
           <div className="flex w-full flex-col justify-between sm:flex-row">
             <header>
-              <h1 className="text-xl text-neutral-800 [font-variation-settings:'opsz'_32,_'wght'_500] dark:text-white sm:pb-6 sm:text-xl">
+              <h1 id="blog-reading-title" className="text-xl text-neutral-800 [font-variation-settings:'opsz'_32,_'wght'_500] dark:text-white sm:pb-6 sm:text-xl">
                 {meta.title}
               </h1>
             </header>
@@ -67,7 +67,12 @@ const BlogLayout = ({ meta, source, readingTime }) => {
         </ScrollReveal>
       </Main>
       <div aria-hidden="true" className="h-32" />
-      <ReadingBar key={meta.path} title={meta.title} readingTime={readingTime} />
+      <ReadingBar
+        key={meta.path}
+        title={meta.title}
+        readingTime={readingTime}
+        narration={narration}
+      />
     </>
   );
 };

@@ -725,8 +725,7 @@ a[href^="mailto:"] {
   color: #b3aaa2;
   font-size: 0.75rem;
 }
-.reading-bar__note {
-  margin: 0;
+.reading-bar__narration {
   color: #b3aaa2;
   font-size: 0.75rem;
   line-height: 1.25;
