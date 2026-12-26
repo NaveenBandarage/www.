@@ -15,7 +15,7 @@ while (args.length) {
 }
 if (!source || !options.title || !options.alt) {
   console.error(
-    'Usage: bun run photos:add -- /path/to/photo.jpg --title "Title" --alt "Describe the photo" [--location "New York"] [--date YYYY-MM-DD] [--stack "Trip name"]',
+    'Usage: bun run photos:add -- /path/to/photo.jpg --title "Title" --alt "Describe the photo" [--location "New York"] [--coordinates "40.7128, -74.0060"] [--camera "Camera model"] [--exposure "f/2 1/250s 0 EV"] [--iso "400"] [--date YYYY-MM-DD] [--stack "Trip name"]',
   );
   process.exit(1);
 }
@@ -68,8 +68,17 @@ const photo = {
   title: options.title,
   slug,
 };
-if (options.location) photo.location = options.location;
-if (options.date) photo.date = options.date;
+for (const field of [
+  "location",
+  "coordinates",
+  "camera",
+  "exposure",
+  "iso",
+  "date",
+]) {
+  if (options[field]) photo[field] = options[field];
+}
+if (options["focal-length"]) photo.focalLength = options["focal-length"];
 if (options.stack) photo.stack = { slug: stackSlug, title: options.stack };
 photos.unshift(photo);
 try {

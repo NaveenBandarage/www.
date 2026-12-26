@@ -35,7 +35,7 @@ export default function PhotoDetail({
         {linked ? (
           <PhotoLink
             href={`/photo/${photoSlug(photo)}`}
-            aria-label={`View ${photo.title || photo.alt}`}
+            aria-label={`View photo: ${photo.alt}`}
             className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
           >
             {print}
@@ -44,9 +44,7 @@ export default function PhotoDetail({
           print
         )}
       </div>
-      <div className="w-full">
-        <PaperCard photo={photo} index={index} />
-      </div>
+      <PaperCard photo={photo} />
     </article>
   );
 }

@@ -11,7 +11,7 @@ export default function PhotoPage({ photo }: { photo: GalleryPhoto }) {
     <>
       <SEO
         seo={{
-          title: `${photo.title || photo.alt} - Naveen Bandarage`,
+          title: "Photo - Naveen Bandarage",
           description: photo.alt,
           path: `/photo/${photoSlug(photo)}`,
         }}
@@ -23,7 +23,7 @@ export default function PhotoPage({ photo }: { photo: GalleryPhoto }) {
         >
           ← All photos
         </PhotoLink>
-        <h1 className="sr-only">{photo.title || photo.alt}</h1>
+        <h1 className="sr-only">{photo.alt}</h1>
         <PhotoDetail photo={photo} index={0} />
       </PhotoLayout>
     </>
