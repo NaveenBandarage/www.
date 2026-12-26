@@ -229,7 +229,14 @@ test("private entries and identifying fields never appear in the public guest bo
     note: "Private",
   });
   assert.equal((await store.findEntry(id)).note, "Hello");
-  assert.equal(await store.findEntry("../counts"), null);
+  // A receipt is only ever a UUID, so no other guest book file can be read.
+  for (const receipt of [
+    "../counts",
+    ["../counts"],
+    "/etc/passwd",
+    id + "/../../../counts.json",
+  ])
+    assert.equal(await store.findEntry(receipt), null);
   await assert.rejects(store.moderate(privateId, true), /private/);
   assert.deepEqual((await store.publicBook()).entries, []);
   await store.moderate(id, true);
